@@ -22,6 +22,43 @@ html[data-style="graphite"] button{border-radius:6px}
 @media(max-width:700px){.brand{font-size:21px}.tag{font-size:10px}.settings-body{grid-template-columns:1fr 1fr}.toolbar{flex-wrap:wrap}.actions{gap:8px}.actions button{padding-inline:12px}.primary{width:170px;flex-basis:170px}.delete-belief{font-size:0;padding:5px 10px}.delete-belief::after{content:'×';font-size:20px}.current-copy{height:120px}.focus-mode .toolbar{padding:12px 16px}.stage-top{inset-inline:12px}.focus-mode .current-panel{padding-inline:16px}.group-title{align-items:flex-start;flex-direction:column;gap:2px}}
 @media(max-width:420px){.settings-body{grid-template-columns:1fr}.actions{width:100%}.primary{flex:1 1 160px}.focus-mode .toolbar .clock{font-size:26px}.focus-mode .toolbar .clock-label{font-size:10px}.focus-mode .toolbar{gap:10px}.focus-mode .actions{width:auto;flex:1}.focus-mode .actions button{font-size:12px;min-height:38px}.focus-mode .primary{flex:1 0 100%;min-height:42px}.focus-mode .current-copy{height:95px}}
 #library{margin-bottom:14px}
+
+/* Compact tools below the metronome; the stage and current text keep their geometry. */
+.toolbar{padding:12px 0;gap:12px}.toolbar .clock{font-size:28px}.toolbar .clock-label{font-size:11px}
+.toolbar .actions{gap:7px}.toolbar button{padding:6px 10px;min-height:34px;font-size:12px;border-radius:8px}
+.toolbar .primary{width:150px;flex:0 0 150px;min-height:38px;font-size:13px}
+#library{margin-bottom:10px}#library>summary,#settings>summary{padding:10px 12px;font-size:14px}
+#library .library-body{padding:0 12px 12px;display:grid;gap:12px}
+#library .belief-storage-status{margin:0;font-size:11px;color:var(--muted)}
+#library .belief-group,#library .belief-group+.belief-group{margin:0;padding:12px;border:1px solid var(--control);border-left-width:3px;border-radius:9px;background:var(--stage-bg)}
+#library .group-title{display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 9px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+#library .group-heading{display:flex;align-items:center;gap:8px;min-width:0}#library .group-title h2{font-size:14px;font-weight:650}#library .group-title small{font-size:11px}
+#library .group-icon{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;background:var(--button);color:var(--text);border:1px solid var(--control);font-size:18px;line-height:1;font-weight:600}
+#library .negative-group .group-icon{border-radius:50%}#library .positive-group .group-icon{border-radius:6px}
+#library .group-count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+#library ol{gap:4px}#library .belief-row{padding:5px 8px;gap:7px;border-radius:6px;background:var(--panel)}
+#library .belief-row label{font-size:13px;align-items:center;gap:7px}#library .belief-row .order{font-size:11px;min-width:15px;margin:0}
+#library input[type=checkbox]{width:16px;height:16px;flex-basis:16px;margin:0}
+#library button,#settings button{font-size:12px;min-height:30px;padding:5px 10px;border-radius:7px}
+#library .delete-belief{display:grid;place-items:center;width:28px;height:28px;min-height:28px;padding:0;font-size:18px;background:transparent;border-color:transparent;border-radius:5px}
+#library .delete-belief::after{content:none}
+#library .add-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 8px;margin-top:9px}
+#library .add-form label{grid-column:1/-1;margin:0;font-size:12px}
+#library textarea{min-height:36px;padding:7px 9px;font-size:13px;line-height:1.4;border-radius:6px}
+#library .add-form button{margin:0;min-height:36px}
+#library .empty{font-size:12px;margin:0 0 8px}
+#library .hint{font-size:11px;margin:0}
+#library .file-actions{margin:0;gap:7px}
+#library .message{font-size:12px;margin:0;min-height:0}#library .message:empty{display:none}
+#settings .settings-body{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:4px 12px 12px}
+#settings .setting label{font-size:12px;margin-bottom:4px}
+#settings input:not([type=range]),#settings select{padding:6px 8px;font-size:13px;min-height:32px;border-radius:6px}
+#settings input[type=range]{margin:7px 0 0}#settings .value-label{font-size:11px;margin-top:4px}
+#settings .sound-tools{gap:7px;margin-top:5px}#settings .settings-body>.hint{grid-column:1/-1;font-size:11px;margin-top:0}
+@media(max-width:1000px){#settings .settings-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){#settings .settings-body{grid-template-columns:1fr}#library .group-title{gap:5px}#library .group-title small{margin-left:32px}.toolbar .actions{display:grid;grid-template-columns:minmax(0,1.2fr) auto auto;width:100%}.toolbar button{padding:6px 8px;font-size:12px}.toolbar .primary{width:100%;min-width:0;min-height:36px;font-size:12px}}
+@media(pointer:coarse){#library button,#settings button{min-height:40px}#library .delete-belief{min-width:36px;min-height:36px}#library .belief-row label{min-height:30px}#library textarea,#settings input:not([type=range]),#settings select{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -45,18 +82,19 @@ html[data-style="graphite"] button{border-radius:6px}
 <details id="library" open>
 <summary>Установки для проработки <span id="selectionCount" class="hint"></span></summary>
 <div class="library-body">
-<section class="belief-group" aria-labelledby="negativeTitle">
-<div class="group-title"><h2 id="negativeTitle">Негативные установки</h2><small>Сначала проходим этот список</small></div>
+<p id="beliefStorageStatus" class="belief-storage-status">Новые установки сохраняются автоматически в этом браузере.</p>
+<section class="belief-group negative-group" aria-labelledby="negativeTitle">
+<div class="group-title"><div class="group-heading"><span class="group-icon" aria-hidden="true">−</span><h2 id="negativeTitle">Негативные установки</h2><span id="negativeCount" class="group-count">0</span></div><small>Сначала</small></div>
 <ol id="negativeList" aria-label="Негативные установки"></ol><p id="negativeEmpty" class="empty">Пока нет установок. Добавьте свои ниже.</p>
-<form id="negativeForm" class="add-form"><label for="negativeText">Добавить негативные установки</label><textarea id="negativeText" placeholder="Одна установка в каждой строке" maxlength="10000" required></textarea><button type="submit" id="addNegative">Добавить в список</button></form>
+<form id="negativeForm" class="add-form"><label for="negativeText">Добавить негативные установки</label><textarea rows="1" id="negativeText" placeholder="Одна установка в каждой строке" maxlength="10000" required></textarea><button type="submit" id="addNegative" aria-label="Добавить негативные установки">Добавить</button></form>
 </section>
-<section class="belief-group" aria-labelledby="positiveTitle">
-<div class="group-title"><h2 id="positiveTitle">Позитивные установки</h2><small>После негативных — остановка для парковки</small></div>
+<section class="belief-group positive-group" aria-labelledby="positiveTitle">
+<div class="group-title"><div class="group-heading"><span class="group-icon" aria-hidden="true">+</span><h2 id="positiveTitle">Позитивные установки</h2><span id="positiveCount" class="group-count">0</span></div><small>После парковки</small></div>
 <ol id="positiveList" aria-label="Позитивные установки"></ol><p id="positiveEmpty" class="empty">Пока нет установок. Добавьте свои ниже.</p>
-<form id="positiveForm" class="add-form"><label for="positiveText">Добавить позитивные установки</label><textarea id="positiveText" placeholder="Одна установка в каждой строке" maxlength="10000" required></textarea><button type="submit" id="addPositive">Добавить в список</button></form>
+<form id="positiveForm" class="add-form"><label for="positiveText">Добавить позитивные установки</label><textarea rows="1" id="positiveText" placeholder="Одна установка в каждой строке" maxlength="10000" required></textarea><button type="submit" id="addPositive" aria-label="Добавить позитивные установки">Добавить</button></form>
 </section>
-<p class="hint">Отметьте галочками нужные установки. Порядок: сверху вниз; каждую повторяем заданное число раз. Между блоками — ручное продолжение после парковки.</p>
-<div class="file-actions"><button id="exportBeliefs" type="button">Сохранить установки в файл</button><button id="importBeliefs" type="button">Загрузить из файла</button><input id="beliefFile" type="file" accept="application/json,.json" hidden></div>
+<p class="hint">Отметьте нужное: негативные → парковка → позитивные.</p>
+<div class="file-actions"><button id="exportBeliefs" type="button">Сохранить в файл</button><button id="importBeliefs" type="button">Загрузить файл</button><input id="beliefFile" type="file" accept="application/json,.json" hidden></div>
 <div id="beliefMessage" class="message" role="status" aria-live="polite"></div>
 </div>
 </details>
@@ -86,13 +124,20 @@ const sounds=['none','click','soft','wood','bell'];
 const styles=['ice','peach','lavender','night','graphite','current'];
 const stringSetting=id=>id==='sound'||id==='style';
 let options={...defaults},beliefs=[],state='idle',sequence=[],cursor=0,elapsed=0,started=0,frame=0,phaseOffset=0,lastEdge=0,audio=null;
+let beliefStorageState='empty';
 const active=()=>state==='running'||state==='paused'||state==='parking';
 const current=()=>sequence[cursor];
 function validValue(id,value){return id==='style'?styles.includes(value):id==='sound'?sounds.includes(value):Number.isInteger(value)&&value>=limits[id][0]&&value<=limits[id][1];}
 function validText(text){return typeof text==='string'&&text.trim().length>0&&text.trim().length<=500;}
 function makeId(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
 function store(key,value,messageTarget){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{(messageTarget||$('error')).textContent='Не удалось сохранить в браузере. Сохраните установки в файл, чтобы не потерять их.';return false;}}
-function saveBeliefs(message){if(store(beliefKey,{version:2,items:beliefs},$('beliefMessage'))&&message)$('beliefMessage').textContent=message;}
+function updateStorageStatus(){
+ const count=beliefs.length,tail=count%100,word=count%10===1&&tail!==11?'установка':count%10>=2&&count%10<=4&&(tail<12||tail>14)?'установки':'установок';
+ $('beliefStorageStatus').textContent=beliefStorageState==='saved'?'Сохранено в этом браузере · '+count+' '+word:beliefStorageState==='failed'?'Не удалось сохранить — сохраните установки в файл.':beliefStorageState==='unreadable'?'Сохранённый список не прочитан. Можно загрузить файл.':'Новые установки сохраняются автоматически в этом браузере.';
+}
+function saveBeliefs(message){
+ const saved=store(beliefKey,{version:2,items:beliefs},$('beliefMessage'));beliefStorageState=saved?'saved':'failed';updateStorageStatus();if(saved&&message)$('beliefMessage').textContent=message;
+}
 try{
  let saved=JSON.parse(localStorage.getItem(settingsKey)||'null');
  if(!saved){const old=JSON.parse(localStorage.getItem('ritm-settings')||'null');if(old){saved={...old};if(old.tempo===60)delete saved.tempo;if(old.duration===60)delete saved.duration;if(old.repeats===1)delete saved.repeats;if(old.restDuration===10)delete saved.restDuration;}}
@@ -104,9 +149,9 @@ function normalizeItems(items){
 }
 try{
  const saved=JSON.parse(localStorage.getItem(beliefKey)||'null');
- if(saved){if(saved.version!==2)throw new Error();beliefs=normalizeItems(saved.items);}
+ if(saved){if(saved.version!==2)throw new Error();beliefs=normalizeItems(saved.items);beliefStorageState='saved';}
  else{const old=JSON.parse(localStorage.getItem('ritm-beliefs-v1')||'null');if(old&&Array.isArray(old.items)){beliefs=normalizeItems(old.items.filter(validText).map(text=>({text,group:'negative',selected:text===old.selected})));saveBeliefs('Ваши прежние установки перенесены в негативный список.');}}
-}catch{$('beliefMessage').textContent='Сохранённый список не прочитан. Можно загрузить файл установок.';}
+}catch{beliefStorageState='unreadable';$('beliefMessage').textContent='Сохранённый список не прочитан. Можно загрузить файл установок.';}
 function selectedItems(){return ['negative','positive'].flatMap(group=>beliefs.filter(item=>item.group===group&&item.selected));}
 function time(ms){const seconds=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
 function fitText(){
@@ -123,7 +168,7 @@ function showBelief(job){
 }
 function renderBeliefs(){
  for(const group of ['negative','positive']){
-  const list=$(group+'List');list.replaceChildren();const rows=beliefs.filter(item=>item.group===group);
+  const list=$(group+'List');list.replaceChildren();const rows=beliefs.filter(item=>item.group===group);$(group+'Count').textContent=String(rows.length);
   rows.forEach((item,index)=>{
    const row=document.createElement('li');row.className='belief-row';
    const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=item.selected;check.disabled=active();check.setAttribute('aria-label','В проработку: '+item.text);
@@ -131,12 +176,12 @@ function renderBeliefs(){
    const text=document.createElement('span');text.className='belief-copy';text.textContent=item.text;
    check.addEventListener('change',()=>{if(active())return;item.selected=check.checked;saveBeliefs();updateSelection();});
    label.append(check,order,text);
-   const remove=document.createElement('button');remove.type='button';remove.className='delete-belief';remove.textContent='Удалить';remove.setAttribute('aria-label','Удалить установку: '+item.text);remove.disabled=active();
+   const remove=document.createElement('button');remove.type='button';remove.className='delete-belief';remove.textContent='×';remove.setAttribute('aria-label','Удалить установку: '+item.text);remove.disabled=active();
    remove.addEventListener('click',()=>{if(active())return;beliefs=beliefs.filter(entry=>entry.id!==item.id);saveBeliefs('Установка удалена.');renderBeliefs();});
    row.append(label,remove);list.append(row);
   });$(group+'Empty').hidden=rows.length>0;
  }
- updateSelection();lockControls();
+ updateSelection();lockControls();updateStorageStatus();
 }
 function updateSelection(){const count=selectedItems().length;$('selectionCount').textContent='· выбрано '+count;$('start').disabled=!active()&&count===0;if(!active())showBelief();}
 function lockControls(){
