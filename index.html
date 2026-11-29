@@ -10,11 +10,27 @@
 .focus-mode main{display:flex;flex-direction:column;height:100dvh;padding:0;overflow:hidden}.focus-mode header,.focus-mode #library,.focus-mode #settings,.focus-mode footer{display:none}.focus-mode .current-panel{flex:0 0 auto;padding:10px 24px 14px}.focus-mode .current-copy{height:clamp(85px,18vh,180px)}.focus-mode .stage{margin:0;width:100%;flex:1;min-height:120px;height:auto;border:0}.focus-mode .toolbar{flex:0 0 auto;padding:14px 24px}.focus-mode .error{padding-inline:24px;margin-bottom:6px}.focus-mode .current-meta{margin-bottom:2px}html:fullscreen{background:var(--bg)}
 @media(max-width:700px){.brand{font-size:21px}.tag{font-size:10px}.settings-body{grid-template-columns:1fr 1fr}.toolbar{flex-wrap:wrap}.actions{gap:8px}.actions button{padding-inline:12px}.primary{width:170px;flex-basis:170px}.delete-belief{font-size:0;padding:5px 10px}.delete-belief::after{content:'×';font-size:20px}.current-copy{height:120px}.focus-mode .toolbar{padding:12px 16px}.stage-top{inset-inline:12px}.focus-mode .current-panel{padding-inline:16px}.group-title{align-items:flex-start;flex-direction:column;gap:2px}}
 @media(max-width:420px){.settings-body{grid-template-columns:1fr}.actions{width:100%}.primary{flex:1 1 160px}.focus-mode .toolbar .clock{font-size:26px}.focus-mode .toolbar .clock-label{font-size:10px}.focus-mode .toolbar{gap:10px}.focus-mode .actions{width:auto;flex:1}.focus-mode .actions button{font-size:12px;min-height:38px}.focus-mode .primary{flex:1 0 100%;min-height:42px}.focus-mode .current-copy{height:95px}}
+#library{margin-bottom:14px}
 </style>
 </head>
 <body>
 <main>
 <header><div class="brand"><span>↔</span>Метроном ДПДГ</div><div class="tag">В ВАШЕМ РИТМЕ</div></header>
+
+<section class="current-panel" aria-label="Текущая установка">
+<div id="currentMeta" class="current-meta">Выберите установки и нажмите «Начать»</div>
+<h1 class="current-copy" id="currentCopy"><span id="selectedBelief">Установка для проработки</span></h1>
+</section>
+<section class="stage" id="stage" aria-label="Поле движения точки">
+<div class="stage-top"><span id="status" role="status" aria-live="polite">Готово к запуску</span><span id="tempoLabel">100 переходов / мин</span></div>
+<div class="track"></div><div class="dot" id="dot" aria-hidden="true"></div>
+<div class="overlay" id="overlay" hidden><div id="overlayValue" class="overlay-value" role="timer"></div><div id="overlayCaption" class="overlay-caption"></div></div>
+<div id="progress" class="progress"></div>
+</section>
+<div class="toolbar">
+<div><div class="clock" id="timer" role="timer" aria-label="Осталось времени">00:45</div><div class="clock-label" id="clockLabel">на один повтор</div></div>
+<div class="actions"><button class="primary" id="start" disabled>Начать</button><button id="reset" disabled>Сбросить</button><button id="fullscreen" aria-pressed="false">На весь экран</button></div>
+</div>
 <details id="library" open>
 <summary>Установки для проработки <span id="selectionCount" class="hint"></span></summary>
 <div class="library-body">
@@ -33,20 +49,6 @@
 <div id="beliefMessage" class="message" role="status" aria-live="polite"></div>
 </div>
 </details>
-<section class="current-panel" aria-label="Текущая установка">
-<div id="currentMeta" class="current-meta">Выберите установки и нажмите «Начать»</div>
-<h1 class="current-copy" id="currentCopy"><span id="selectedBelief">Установка для проработки</span></h1>
-</section>
-<section class="stage" id="stage" aria-label="Поле движения точки">
-<div class="stage-top"><span id="status" role="status" aria-live="polite">Готово к запуску</span><span id="tempoLabel">100 переходов / мин</span></div>
-<div class="track"></div><div class="dot" id="dot" aria-hidden="true"></div>
-<div class="overlay" id="overlay" hidden><div id="overlayValue" class="overlay-value" role="timer"></div><div id="overlayCaption" class="overlay-caption"></div></div>
-<div id="progress" class="progress"></div>
-</section>
-<div class="toolbar">
-<div><div class="clock" id="timer" role="timer" aria-label="Осталось времени">00:45</div><div class="clock-label" id="clockLabel">на один повтор</div></div>
-<div class="actions"><button class="primary" id="start" disabled>Начать</button><button id="reset" disabled>Сбросить</button><button id="fullscreen" aria-pressed="false">На весь экран</button></div>
-</div>
 <details id="settings">
 <summary>Настройки</summary>
 <div class="settings-body">
