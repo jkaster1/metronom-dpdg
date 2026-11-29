@@ -8,6 +8,8 @@
 :root{color-scheme:dark;--bg:#101815;--panel:#18231e;--text:#eef3ec;--muted:#a4b4a8;--accent:#c2ed9c;--line:#324137}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1360px;margin:auto;padding:32px 40px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.brand{font-size:23px;font-weight:650;letter-spacing:-.6px}.brand span{color:var(--accent);margin-right:10px}.tag{color:var(--muted);font-size:13px}h1{font-size:clamp(26px,4vw,40px);font-weight:500;letter-spacing:-1.2px;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 26px}.stage{position:relative;height:clamp(230px,38vh,440px);border:1px solid var(--line);border-radius:24px;background:#141e19;overflow:hidden}.track{position:absolute;left:6%;right:6%;top:50%;height:1px;background:#2c3a30}.edge{position:absolute;top:calc(50% - 3px);height:7px;width:7px;background:#53624f;border-radius:50%}.edge.left{left:6%}.edge.right{right:6%}.dot{position:absolute;left:50%;top:50%;width:30px;height:30px;background:var(--accent);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 26px #c2ed9c20;will-change:left}.stage-top{position:absolute;inset:20px 24px auto;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.stage-bottom{position:absolute;bottom:18px;left:24px;color:var(--muted);font-size:12px}.progress{height:3px;position:absolute;bottom:0;left:0;width:0;background:var(--accent)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0}.clock{font-size:35px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-1px}.clock-label{color:var(--muted);font-size:12px;margin-top:5px}.actions{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:12px 20px;background:#202d24;color:var(--text);cursor:pointer;min-height:48px}button:hover{filter:brightness(1.13)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button.primary{background:var(--accent);color:#192413;border-color:var(--accent);min-width:155px;font-weight:650}button:disabled{opacity:.4;cursor:default}.settings{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.card{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel)}label,.card-title{display:block;font-size:14px;margin-bottom:12px}input[type=number],select{width:100%;padding:10px 12px;border:1px solid #435246;border-radius:9px;background:#101a14;color:var(--text);font:inherit}input[type=range]{width:100%;accent-color:var(--accent);margin:13px 0 5px}input:disabled,select:disabled{opacity:.5}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}.row{display:flex;gap:12px;align-items:center}.row label{margin:0}.unit{color:var(--muted);white-space:nowrap;font-size:14px}.options{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding-top:18px}.options label{margin:0;font-size:13px;color:var(--muted)}input[type=checkbox]{accent-color:var(--accent)}footer{color:var(--muted);font-size:12px;margin-top:25px;max-width:850px}.error{color:#ffd4b6;min-height:24px;font-size:13px;margin-top:8px}.focus-mode main{max-width:none}.focus-mode header,.focus-mode h1,.focus-mode .intro,.focus-mode .settings,.focus-mode .series,.focus-mode .options,.focus-mode footer{display:none}.focus-mode .stage{height:calc(100dvh - 200px);min-height:180px}.focus-mode main{padding:24px}html:fullscreen{background:var(--bg)}@media(max-width:700px){main{padding:22px 18px}.settings{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{padding:10px 14px}.tag{font-size:11px}.stage-top{inset:16px 16px auto}.stage-bottom{left:16px}.focus-mode .toolbar{flex-direction:row;flex-wrap:wrap}.focus-mode .actions{width:auto}.focus-mode .stage{height:calc(100dvh - 230px)}}
 
 [hidden]{display:none!important}.rest{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#141e19}.rest-ring{position:relative;width:156px;height:156px}.rest svg{width:100%;height:100%;transform:rotate(-90deg)}.rest circle{fill:none;stroke-width:5}.rest .base{stroke:var(--line)}.rest .remaining{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0}.rest-number{position:absolute;inset:0;display:grid;place-content:center;font-size:38px;font-variant-numeric:tabular-nums}.rest-caption{color:var(--muted);font-size:13px;margin-top:10px}.stage-top,.stage-bottom{z-index:2}.series{display:flex;gap:16px;margin-top:16px}.series .card{flex:1}.series input{max-width:180px}@media(max-width:700px){.series{flex-direction:column}}
+.beliefs{margin-bottom:20px}.beliefs h2{font-size:19px;margin:0 0 16px}.beliefs textarea{width:100%;min-height:80px;resize:vertical;padding:12px;background:#101a14;border:1px solid #435246;border-radius:9px;color:var(--text);font:inherit}.beliefs form{margin-top:18px}.belief-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.selected-belief{margin:0 0 16px;padding:12px 16px;border-left:3px solid var(--accent);overflow-wrap:anywhere;white-space:pre-wrap}.focus-mode .beliefs{display:none}.beliefs select{min-width:0}.beliefs .row select{flex:1}.belief-message{color:var(--muted);font-size:13px;margin-top:12px}.beliefs button{flex-shrink:0}textarea:focus-visible{outline:2px solid var(--accent);outline-offset:4px}@media(max-width:700px){.beliefs .row{align-items:stretch;flex-direction:column}}
+@media(max-width:700px){header{flex-wrap:wrap;gap:8px}.brand{font-size:21px}}
 </style>
 </head>
 <body>
@@ -15,6 +17,16 @@
 <header><div class="brand"><span>↔</span>Метроном ДПДГ</div><div class="tag">ВИЗУАЛЬНЫЙ МЕТРОНОМ</div></header>
 <h1>Движение в вашем ритме</h1>
 <p class="intro">Настройте темп и время. Следите взглядом за точкой.</p>
+<section class="card beliefs" aria-labelledby="beliefsTitle">
+<h2 id="beliefsTitle">Установки для проработки</h2>
+<label for="beliefSelect">Выберите установку перед запуском</label>
+<div class="row"><select id="beliefSelect"><option value="">Без установки</option></select><button id="deleteBelief" type="button" disabled>Удалить выбранную</button></div>
+<form id="beliefForm"><label for="beliefText">Новая установка</label><textarea id="beliefText" maxlength="500" placeholder="Введите свою установку" required></textarea><div class="belief-actions"><button type="submit" id="addBelief">Добавить и выбрать</button></div></form>
+<p class="hint">Установки сохраняются в этом браузере. Чтобы перенести их на другой компьютер, сохраните файл и загрузите его там. Во время запуска и паузы выбор закреплён; для смены нажмите «Сбросить».</p>
+<div class="belief-actions"><button id="exportBeliefs" type="button">Сохранить установки в файл</button><button id="importBeliefs" type="button">Загрузить установки из файла</button><input id="beliefFile" type="file" accept="application/json,.json" hidden></div>
+<div id="beliefMessage" class="belief-message" role="status" aria-live="polite"></div>
+</section>
+<p id="selectedBelief" class="selected-belief" hidden></p>
 <section class="stage" aria-label="Поле движения точки">
 <div class="stage-top"><span id="status" role="status" aria-live="polite">Готово к запуску</span><span id="tempoLabel">60 переходов / мин</span></div>
 <div class="track"></div><div class="edge left"></div><div class="edge right"></div><div class="dot" id="dot" aria-hidden="true"></div>
@@ -44,6 +56,60 @@ const $=id=>document.getElementById(id);
 const fields=['tempo','duration','width','size','repeats','restDuration'];
 let state='idle',elapsed=0,started=0,frame=0,lastEdge=0,phaseOffset=0,config=null,audio=null,phase='work',round=1;
 const limits={tempo:[10,240],duration:[1,3600],width:[20,95],repeats:[1,100],restDuration:[0,3600]};
+const beliefKey='ritm-beliefs-v1';
+let beliefs=[],selectedBelief='';
+function validBelief(text){return typeof text==='string'&&text.trim().length>0&&text.trim().length<=500;}
+try{
+ const saved=JSON.parse(localStorage.getItem(beliefKey)||'null');
+ if(saved&&Array.isArray(saved.items)){beliefs=[...new Set(saved.items.filter(validBelief).map(text=>text.trim()))];selectedBelief=beliefs.includes(saved.selected)?saved.selected:'';}
+}catch{$('beliefMessage').textContent='Не удалось прочитать сохранённые установки. Можно добавить их заново или загрузить файл.';}
+function saveBeliefs(message){
+ try{localStorage.setItem(beliefKey,JSON.stringify({items:beliefs,selected:selectedBelief}));$('beliefMessage').textContent=message;}
+ catch{$('beliefMessage').textContent='Не удалось сохранить в браузере. Сохраните установки в файл, чтобы не потерять их.';}
+}
+function renderBeliefs(){
+ const select=$('beliefSelect');select.replaceChildren(new Option('Без установки',''));
+ for(const text of beliefs)select.add(new Option(text,text));
+ select.value=selectedBelief;
+ $('selectedBelief').hidden=!selectedBelief;$('selectedBelief').textContent=selectedBelief?'Для проработки: '+selectedBelief:'';
+ lockBeliefs();
+}
+function lockBeliefs(){
+ const locked=state==='running'||state==='paused';
+ for(const id of ['beliefSelect','beliefText','addBelief','importBeliefs'])$(id).disabled=locked;
+ $('deleteBelief').disabled=locked||!selectedBelief;
+}
+$('beliefForm').addEventListener('submit',event=>{
+ event.preventDefault();if(state==='running'||state==='paused')return;
+ const text=$('beliefText').value.trim();
+ if(!validBelief(text)){$('beliefMessage').textContent='Введите установку: от 1 до 500 символов.';return;}
+ const exists=beliefs.includes(text);if(!exists)beliefs.push(text);
+ selectedBelief=text;$('beliefText').value='';renderBeliefs();saveBeliefs(exists?'Эта установка уже есть в списке и выбрана.':'Установка добавлена и выбрана.');
+});
+$('beliefSelect').addEventListener('change',()=>{if(state==='running'||state==='paused')return;selectedBelief=$('beliefSelect').value;renderBeliefs();saveBeliefs('Выбор сохранён.');});
+$('deleteBelief').addEventListener('click',()=>{
+ if(state==='running'||state==='paused'||!selectedBelief)return;
+ beliefs=beliefs.filter(text=>text!==selectedBelief);selectedBelief='';renderBeliefs();saveBeliefs('Установка удалена.');
+});
+$('exportBeliefs').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({version:1,items:beliefs,selected:selectedBelief},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='metronom-ustanovki.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('importBeliefs').addEventListener('click',()=>$('beliefFile').click());
+$('beliefFile').addEventListener('change',async()=>{
+ const file=$('beliefFile').files[0];if(!file)return;
+ try{
+  if(file.size>2000000)throw new Error();
+  const data=JSON.parse(await file.text());
+  if(!data||data.version!==1||!Array.isArray(data.items)||!data.items.every(validBelief))throw new Error();
+  if(state==='running'||state==='paused')return;
+  beliefs=[...new Set([...beliefs,...data.items.map(text=>text.trim())])];
+  if(typeof data.selected==='string'&&beliefs.includes(data.selected.trim()))selectedBelief=data.selected.trim();
+  renderBeliefs();saveBeliefs('Установки загружены. Ранее добавленные установки сохранены.');
+ }catch{$('beliefMessage').textContent='Не удалось загрузить файл. Выберите JSON-файл установок, сохранённый из этого приложения.';}
+ finally{$('beliefFile').value='';}
+});
+renderBeliefs();
 function valid(id,v){return Number.isFinite(v)&&Number.isInteger(v)&&(id==='size'?[20,30,44].includes(v):v>=limits[id][0]&&v<=limits[id][1]);}
 function inputError(id){return id==='size'?'Выберите размер точки.':'Введите целое число от '+limits[id][0]+' до '+limits[id][1]+'.';}
 try{const saved=JSON.parse(localStorage.getItem('ritm-settings')||'null');if(saved)for(const id of fields){if(valid(id,Number(saved[id])))$(id).value=saved[id];}}catch{}
@@ -63,6 +129,7 @@ function paint(ms){
  $('dot').style.left=(50-Math.cos(position*Math.PI)*config.width/2)+'%';return Math.floor(position);
 }
 function status(message){
+ lockBeliefs();
  $('status').textContent=message||(state==='done'?'Завершено · '+round+' из '+config.repeats:state==='paused'?'Пауза · '+(phase==='rest'?'перерыв':'запуск '+round):(phase==='rest'?'Перерыв · после запуска '+round:'Запуск '+round+' из '+config.repeats+' · следите за точкой'));
  $('start').textContent=state==='done'?'Ещё раз':'Начать';$('start').disabled=state==='running'||state==='paused';
  $('pause').disabled=state!=='running'&&state!=='paused';$('pause').textContent=state==='paused'?'Продолжить':'Пауза';
@@ -92,7 +159,7 @@ function start(){
  }
  $('error').textContent='';enableAudio();state='running';$('reset').disabled=false;started=performance.now();status();paint(elapsed);frame=requestAnimationFrame(tick);
 }
-function reset(){cancelAnimationFrame(frame);state='idle';phase='work';round=1;elapsed=0;$('dot').hidden=false;$('rest').hidden=true;$('dot').style.left='50%';$('progress').style.width='0%';$('clockLabel').textContent='осталось в запуске';$('status').textContent='Готово к запуску';$('start').textContent='Начать';$('start').disabled=false;$('pause').disabled=true;$('pause').textContent='Пауза';$('reset').disabled=true;$('error').textContent='';preview();}
+function reset(){cancelAnimationFrame(frame);state='idle';phase='work';round=1;elapsed=0;$('dot').hidden=false;$('rest').hidden=true;$('dot').style.left='50%';$('progress').style.width='0%';$('clockLabel').textContent='осталось в запуске';$('status').textContent='Готово к запуску';$('start').textContent='Начать';$('start').disabled=false;$('pause').disabled=true;$('pause').textContent='Пауза';$('reset').disabled=true;$('error').textContent='';preview();lockBeliefs();}
 function setFocus(on){document.body.classList.toggle('focus-mode',on);$('fullscreen').textContent=on?'Параметры':'На весь экран';$('fullscreen').setAttribute('aria-pressed',String(on));}
 $('start').addEventListener('click',start);$('reset').addEventListener('click',reset);
 function edit(id){
