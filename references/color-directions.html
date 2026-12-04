@@ -1,0 +1,82 @@
+<style>
+#metronom-directions .metronom-sample{--m-bg:#f3f7ff;--m-panel:#fff;--m-ink:#14213d;--m-muted:#5a6a83;--m-accent:#245bf5;--m-button-ink:#fff;--m-line:#dce5f4;box-sizing:border-box;min-height:690px;background:var(--m-bg);color:var(--m-ink);font:15px/1.5 system-ui,sans-serif;padding:25px 28px;overflow:hidden}
+#metronom-directions .metronom-sample *{box-sizing:border-box}
+#metronom-directions .metronom-sample [hidden]{display:none!important}
+#metronom-directions .metronom-sample{min-height:880px}
+#metronom-directions .sample-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:20px}
+#metronom-directions .sample-brand{font-size:17px;font-weight:650;letter-spacing:-.4px}
+#metronom-directions .sample-tone{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--m-muted)}
+#metronom-directions .sample-meta{font-size:11px;color:var(--m-muted);margin-top:12px}
+#metronom-directions .sample-current{font-size:clamp(26px,4.6vw,44px);line-height:1.15;letter-spacing:-1px;font-weight:550;margin:18px 0 24px;max-width:720px;min-height:100px;display:flex;align-items:center}
+#metronom-directions .sample-stage{height:165px;background:var(--m-panel);position:relative;margin-inline:-28px;overflow:hidden;border-block:1px solid var(--m-line)}
+#metronom-directions .sample-stage-label{position:absolute;top:14px;inset-inline:24px;display:flex;justify-content:space-between;gap:12px;color:var(--m-muted);font-size:11px}
+#metronom-directions .sample-track{position:absolute;left:0;right:0;top:58%;height:1px;background:var(--m-line)}
+#metronom-directions .sample-dot{position:absolute;left:30%;top:58%;width:26px;height:26px;border-radius:50%;background:var(--m-accent);transform:translateY(-50%);transition:left .6s ease-in-out}
+#metronom-directions .sample-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 22px}
+#metronom-directions .sample-clock{font-size:29px;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums}
+#metronom-directions .sample-clock-caption{font-size:11px;color:var(--m-muted);margin-top:6px}
+#metronom-directions .sample-start{background:var(--m-accent);color:var(--m-button-ink);border:0;border-radius:10px;font:600 14px system-ui,sans-serif;padding:12px 24px;min-height:44px;min-width:146px}
+#metronom-directions .sample-buttons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#metronom-directions .sample-secondary{font:13px system-ui,sans-serif;padding:11px 13px;min-height:44px;background:transparent;color:var(--m-ink);border:1px solid var(--m-line);border-radius:10px}
+#metronom-directions .sample-lists{display:grid;grid-template-columns:1fr;gap:12px}
+#metronom-directions .sample-list{padding:16px 18px;background:var(--m-panel);border-radius:12px;min-height:84px}
+#metronom-directions .sample-list-title{font-size:13px;font-weight:600;margin-bottom:10px}
+#metronom-directions .sample-check{font-size:12px;display:flex;gap:9px;align-items:center;color:var(--m-muted);overflow-wrap:anywhere}
+#metronom-directions .sample-check input{accent-color:var(--m-accent);width:16px;height:16px;flex:0 0 16px}
+#metronom-directions .sample-settings{padding-top:18px;color:var(--m-muted);font-size:12px}
+#metronom-directions .sample-settings summary{min-height:32px;cursor:inherit}
+#metronom-directions .sample-settings-values{padding-top:6px}
+#metronom-directions .sample-choice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;min-height:42px}
+#metronom-directions .sample-choice-status{color:var(--muted-foreground);font-size:var(--font-size-base)}
+#metronom-directions .peach{--m-bg:#fff1e7;--m-panel:#fffaf5;--m-ink:#562c25;--m-muted:#896359;--m-accent:#bd421e;--m-line:#edcfc0;--m-button-ink:#fff8f0}
+#metronom-directions .peach .sample-brand{font-family:Georgia,serif;font-size:22px;font-weight:400}
+#metronom-directions .peach .sample-current{font-family:Georgia,serif;font-weight:400;justify-content:center;text-align:center;font-style:italic}
+#metronom-directions .peach .sample-start{border-radius:30px}
+#metronom-directions .peach .sample-list{border-radius:20px}
+#metronom-directions .lavender{--m-bg:#f3edff;--m-panel:#fcf9ff;--m-ink:#342054;--m-muted:#766287;--m-accent:#7545d1;--m-line:#ddd0ee;--m-button-ink:#fff}
+#metronom-directions .lavender .sample-current{justify-content:center;text-align:center;font-weight:500}
+#metronom-directions .lavender .sample-stage{border:0;margin-inline:0;border-radius:24px}
+#metronom-directions .lavender .sample-list{border:1px solid var(--m-line);border-radius:18px}
+#metronom-directions .lavender .sample-start{border-radius:16px}
+#metronom-directions .night{--m-bg:#0b1027;--m-panel:#131d3d;--m-ink:#e5edff;--m-muted:#a3b4da;--m-accent:#46d9ee;--m-button-ink:#082c39;--m-line:#293758}
+#metronom-directions .night .sample-brand{font-family:ui-monospace,monospace;font-weight:500;letter-spacing:2px;text-transform:uppercase}
+#metronom-directions .night .sample-clock{font-family:ui-monospace,monospace}
+#metronom-directions .night .sample-start{border-radius:5px}
+#metronom-directions .night .sample-list{border-radius:6px;border-top:2px solid var(--m-line)}
+#metronom-directions .graphite{--m-bg:#1d1b23;--m-panel:#2a2632;--m-ink:#fff3fa;--m-muted:#bda9b8;--m-accent:#ff80b5;--m-button-ink:#371529;--m-line:#4c3c4e}
+#metronom-directions .graphite .sample-brand{letter-spacing:2px;text-transform:uppercase;font-size:14px}
+#metronom-directions .graphite .sample-current{font-size:clamp(28px,4.8vw,46px);letter-spacing:-1.5px;font-weight:700}
+#metronom-directions .graphite .sample-start{border-radius:0}
+#metronom-directions .graphite .sample-list{border-radius:0;border-left:2px solid var(--m-accent)}
+@media(max-width:540px){#metronom-directions .metronom-sample{padding:20px;min-height:790px}#metronom-directions .sample-top{align-items:flex-start;flex-direction:column;gap:4px}#metronom-directions .sample-stage{margin-inline:-20px;height:170px}#metronom-directions .lavender .sample-stage{margin-inline:0}#metronom-directions .sample-current{min-height:115px}#metronom-directions .sample-controls{align-items:flex-start;flex-direction:column}#metronom-directions .sample-lists{grid-template-columns:1fr}#metronom-directions .sample-list{min-height:84px}#metronom-directions .sample-start{min-width:135px}#metronom-directions .sample-tone{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#metronom-directions .sample-dot{transition:none}}
+@media(max-width:540px){#metronom-directions .metronom-sample{min-height:960px}}
+</style>
+<div id="metronom-directions">
+<div class="viz-carousel" aria-label="Пять цветовых направлений метронома" data-previous-label="Предыдущий стиль" data-next-label="Следующий стиль">
+<section data-variant="Айс · кобальт" aria-label="Белый и кобальтовый метроном"><div class="metronom-sample ice" data-theme="ice"></div><div class="sample-choice"><button class="btn" type="button" data-apply="ice">Применить «Айс»</button></div></section>
+<section data-variant="Персик · терракота" aria-label="Персиковый и терракотовый метроном" hidden><div class="metronom-sample peach" data-theme="peach"></div><div class="sample-choice"><button class="btn" type="button" data-apply="peach">Применить «Персик»</button></div></section>
+<section data-variant="Лаванда · фиолетовый" aria-label="Лавандовый и фиолетовый метроном" hidden><div class="metronom-sample lavender" data-theme="lavender"></div><div class="sample-choice"><button class="btn" type="button" data-apply="lavender">Применить «Лаванду»</button></div></section>
+<section data-variant="Ночь · циан" aria-label="Тёмно-синий и циановый метроном" hidden><div class="metronom-sample night" data-theme="night"></div><div class="sample-choice"><button class="btn" type="button" data-apply="night">Применить «Ночь»</button></div></section>
+<section data-variant="Графит · розовый" aria-label="Графитовый и розовый метроном" hidden><div class="metronom-sample graphite" data-theme="graphite"></div><div class="sample-choice"><button class="btn" type="button" data-apply="graphite">Применить «Графит»</button></div></section>
+</div>
+<div class="sample-choice-status" aria-live="polite"></div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('metronom-directions');
+ const themes={ice:{name:'Айс',description:'Белый фон, ледяные голубые поверхности, кобальтовые точка и кнопка; строгий минимализм.',bg:'#f3f7ff',panel:'#ffffff',ink:'#14213d',muted:'#5a6a83',accent:'#245bf5'},peach:{name:'Персик',description:'Тёплый персиковый фон, светлые кремовые поверхности, терракотовые точка и кнопка; мягкая редакционная типографика.',bg:'#fff1e7',panel:'#fffaf5',ink:'#562c25',muted:'#896359',accent:'#bd421e'},lavender:{name:'Лаванда',description:'Светло-лавандовый фон, почти белые сиреневые поверхности, фиолетовые точка и кнопка; округлые формы.',bg:'#f3edff',panel:'#fcf9ff',ink:'#342054',muted:'#766287',accent:'#7545d1'},night:{name:'Ночь',description:'Глубокий синий фон, ультрамариновые поверхности, циановые точка и кнопка; чёткая техническая типографика.',bg:'#0b1027',panel:'#131d3d',ink:'#e5edff',muted:'#a3b4da',accent:'#46d9ee'},graphite:{name:'Графит',description:'Тёмный графитовый фон, сливовые поверхности, ярко-розовые точка и кнопка; контрастная крупная типографика и прямые углы.',bg:'#1d1b23',panel:'#2a2632',ink:'#fff3fa',muted:'#bda9b8',accent:'#ff80b5'}};
+ root.querySelectorAll('.metronom-sample').forEach((sample,index)=>{
+  const key=sample.dataset.theme,theme=themes[key];sample.setAttribute('aria-label','Метроном в стиле «'+theme.name+'»');
+  sample.innerHTML='<div class="sample-top"><div class="sample-brand">Метроном ДПДГ</div><div class="sample-tone">'+theme.name+'</div></div><div class="sample-meta">Позитивные · Установка 1 из 3 · Повтор 1 из 2</div><div class="sample-current">Я могу двигаться<br>в своём ритме</div><div class="sample-stage"><div class="sample-stage-label"><span class="sample-status">Готово к запуску</span><span>100 переходов / мин</span></div><div class="sample-track"></div><div class="sample-dot" aria-hidden="true"></div></div><div class="sample-controls"><div><div class="sample-clock">00:45</div><div class="sample-clock-caption">на один повтор</div></div><div class="sample-buttons"><button type="button" class="sample-start cursor-interaction">Начать</button><button type="button" class="sample-secondary cursor-interaction" data-focus>На весь экран</button></div></div><div class="sample-lists"><div class="sample-list"><div class="sample-list-title">Негативные установки</div><label class="sample-check"><input type="checkbox" checked><span>Мне трудно доверять себе</span></label></div><div class="sample-list"><div class="sample-list-title">Позитивные установки</div><label class="sample-check"><input type="checkbox" checked><span>Я могу двигаться в своём ритме</span></label></div></div><details class="sample-settings"><summary>Настройки</summary><div class="sample-settings-values">45 секунд · 2 повтора · Перерыв 20 секунд</div></details>';
+  let playing=false;const start=sample.querySelector('.sample-start'),dot=sample.querySelector('.sample-dot'),status=sample.querySelector('.sample-status');
+  start.addEventListener('click',()=>{playing=!playing;start.textContent=playing?'Пауза':'Продолжить';status.textContent=playing?'Проработка · повтор 1 из 2':'Пауза';dot.style.left=playing?'70%':'30%';});
+  sample.querySelector('[data-focus]').addEventListener('click',event=>{const on=event.currentTarget.getAttribute('aria-pressed')!=='true';event.currentTarget.setAttribute('aria-pressed',String(on));event.currentTarget.textContent=on?'Показать списки':'На весь экран';sample.querySelector('.sample-lists').hidden=on;sample.querySelector('.sample-settings').hidden=on;});
+  if(globalThis.Tweak){const design={accent:theme.accent,background:theme.bg};const render=()=>{sample.style.setProperty('--m-accent',design.accent);sample.style.setProperty('--m-bg',design.background);};const tweak=new Tweak({container:sample,onChange:render});tweak.addColorPicker(design,'accent',{label:'Точка и кнопка',reference:'--m-accent'});tweak.addColorPicker(design,'background',{label:'Фон',reference:'--m-bg'});}
+ });
+ root.querySelectorAll('[data-apply]').forEach(button=>button.addEventListener('click',async()=>{
+  const theme=themes[button.dataset.apply];root.querySelector('.sample-choice-status').textContent='Выбран стиль «'+theme.name+'».';
+  if(window.openai?.sendFollowUpMessage)await window.openai.sendFollowUpMessage({prompt:'Примени к метрономy ДПДГ стиль «'+theme.name+'» из цветовых референсов. '+theme.description+' Палитра: фон '+theme.bg+', поверхности '+theme.panel+', текст '+theme.ink+', вторичный текст '+theme.muted+', акцент '+theme.accent+'. Сохрани метроном и кнопку «Начать» наверху, оба списка установок ниже; обнови локальную версию, сайт и GitHub.',title:'Применить стиль «'+theme.name+'»'});
+ }));
+})();
+</script>

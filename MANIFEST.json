@@ -1,0 +1,20 @@
+{
+  "docs/PROJECT_HISTORY.md": "365c7f17ee78aded806bb881133cfe2ff3de4ab206b4bb8715479c90380bad7f",
+  "index.html": "a20d735dfb578cb842655834623cc1a8435db57ff37f6869b89bd636e85cad1c",
+  "Install.cmd": "57be3bbe8555c27ed880e35862e7b6a43e2da81e1cc7395b444c3bf6c0749a1e",
+  "README.md": "e5afeb632c8ed10d22a56c00a0c1e3c4b0d42b3d3351fb76388b28f0a6cbd2a3",
+  "references/color-directions.html": "6dd5c3225ad43dd04d7a66f003d035cfb3b365c659e3379e69aa4b78996e92a7",
+  "references/README.md": "afca8361c4d0d1e9e229fe5f749427db0bc5eb4e34a97ac2cafaa39cb859e31b",
+  "references/screenshots/current-compact.png": "e010199cab0173481b65de7d6b826c6d14ea788e652f5b4bf420b0993f251931",
+  "references/screenshots/graphite-compact.png": "8c07424ea3264bc0725130b316d7e1b25882e2caea77694d3be64efda7a46c33",
+  "references/screenshots/ice-compact.png": "fb87fd5059c09b8c70f7d0e766fb7adfd2fc1a8aab5342e242c18f8e58f6e89d",
+  "references/screenshots/lavender-compact.png": "bfd0a788e9695f3e0272a7773dcae2ae585bbad83b41b78f8c1662d99e6ff633",
+  "references/screenshots/mobile.png": "82f036b3ba350f0eec9a818fbade98ed71e9336f5fa44da7ca53e92d25c7536a",
+  "references/screenshots/night-compact.png": "0cd385fa40a8171319f2eaca57c811cc40ac8328971aefce7f687d50c8d70d2f",
+  "references/screenshots/peach-compact.png": "17527672a20b93e74e08983f0bce9ef5cb8de295bf80c9a96d942fdf622f478f",
+  "releases/Metronom-DPDG.zip": "58c63ce5542d30d6e840f1c6519e65697c78a4349fa4d2a0abbf3a267886ea29",
+  "tests/browser.cjs": "420b658cb2941329a6658f56c9181852bc9b6059404347dabc21f2305e24adfb",
+  "tests/compact.cjs": "bebbb362d9721ee0914126a2221024dd5b1597b4a93fd81a668f6157eb5e0b43",
+  "tests/styles.cjs": "bdd69392e3fcdb1f9df940275cb1f281049546da739dc114b41d1dc644bfb93e",
+  "КАК ЗАПУСТИТЬ.txt": "e446da3bf5e90a9cc61a3146f56cab8295ad09aa678903806e9d4e198f58af3b"
+}
