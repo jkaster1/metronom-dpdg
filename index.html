@@ -185,6 +185,14 @@ body.settings-open main{overflow:hidden}
 .dream-speaking .stage.parking-stage .overlay-value{font-size:clamp(25px,3vw,40px);max-width:1000px;line-height:1.25}
 .dream-parking footer{display:none}
 #settings[open]{max-height:calc(var(--host-height,100dvh) - var(--settings-top,72px) - 12px)}
+.session-complete main{height:auto!important;min-height:var(--host-height,100dvh);overflow:visible}
+.session-complete .current-panel,.session-complete #fullscreen,.session-complete footer{display:none}
+.session-complete .stage.done-stage{height:auto!important;min-height:calc(var(--host-height,100dvh) - 180px);overflow:visible;flex:1 0 auto}
+.session-complete .done-stage .overlay{position:relative;inset:auto;min-height:inherit;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px clamp(18px,4vw,60px);gap:24px}
+.session-complete .done-stage .overlay-caption{max-width:1050px;white-space:pre-line;text-align:left;font-size:clamp(18px,2vw,24px);line-height:1.55;color:var(--text);overflow-wrap:anywhere}
+.session-complete .toolbar{display:flex;justify-content:center}
+.session-complete .toolbar>div:first-child{display:none}
+.session-complete #start{width:min(360px,100%);flex:0 1 360px;min-height:56px;font-size:19px}
 </style>
 </head>
 <body class="flow-intro">
@@ -401,7 +409,7 @@ function updateState(message){
  $('start').disabled=!active()&&selectedItems().length===0;$('reset').disabled=state==='idle';
  $('status').textContent=message||(state==='idle'?'Готово к запуску':state==='done'?'Все выбранные установки завершены':state==='parking'?(part.kind==='parking2'?'Парковка 2 · завершение':'Парковка · запуск по кнопке'):state==='paused'?'Пауза':part.kind==='meditation'?'Парковка 2':part.kind==='parkingMusic'?'Парковка':part.kind==='countdown'?'Подготовка к повтору':part.kind==='rest'?'Перерыв':'Проработка · повтор '+part.job.repeat+' из '+part.job.repeats);
  lockControls();
- document.body.classList.toggle('session-active',active());
+ document.body.classList.toggle('session-active',active());document.body.classList.toggle('session-complete',state==='done');
  $('workInstruction').hidden=part?.kind!=='ready'||state==='done';$('workInstruction').textContent=part?.kind==='ready'?'Когда будете готовы, нажмите кнопку «Продолжить»':'';
  const inParking=part&&['parking','parkingMusic','parking2','meditation','eyesCue','grounding','dwelling','positiveIntro'].includes(part.kind)&&state!=='done';document.body.classList.toggle('parking-active',!!inParking);document.body.classList.toggle('dream-parking',!!part&&['parking2','meditation','dwelling','grounding'].includes(part.kind)&&state!=='done');document.body.classList.toggle('dream-speaking',part?.kind==='meditation'&&state!=='done');document.body.classList.toggle('positive-transition',part?.kind==='positiveIntro'&&state!=='done');document.body.classList.toggle('positive-ready',part?.kind==='ready'&&state!=='done');document.body.classList.toggle('first-parking',!!part&&['parking','parkingMusic','eyesCue','positiveIntro','ready'].includes(part.kind)&&state!=='done');document.body.classList.toggle('intro-parking',part?.kind==='parking'&&part.step==='intro'&&state!=='done');
  $('parkingInstruction').hidden=!inParking||!['parking','parking2','meditation','grounding','dwelling','positiveIntro'].includes(part.kind);
@@ -437,10 +445,11 @@ function toggle(){
  stopMeditation();sequence=buildSequence();if(!sequence.length){$('library').open=true;$('error').textContent='Отметьте галочками установки для проработки.';return;}
  store(settingsKey,options);$('error').textContent='';enableAudio(true);state='running';cursor=0;$('library').open=false;$('settings').open=false;enterStage(performance.now());frame=requestAnimationFrame(tick);
 }
+const completionText="Мы с вами прошли важный путь: уделили внимание тому, что вас тревожит, и поработали с новыми, поддерживающими установками.\n\nДайте себе время отдохнуть и бережно понаблюдайте за своим состоянием. Ощущения и темп изменений у каждого человека могут быть разными.\n\nЕсли в ближайшие дни появятся необычные сны, воспоминания или захочется поплакать или посмеяться, отнеситесь к себе с заботой. Можно сделать паузу и заметить, что вам сейчас нужно. Необязательно искать в каждой реакции признак изменений.\n\nЕсли тревога усиливается, переживания становятся тяжёлыми или вам трудно с ними справляться, прекратите практику и обратитесь к квалифицированному психологу или психотерапевту.\n\nУниверсального срока для повторения нет. Если вы работаете со специалистом, обсудите с ним, когда и как продолжить.\n\nСпасибо, что уделили себе это время. Пусть в вашей жизни становится больше спокойствия, заботы о себе и опоры.";
 function finish(){
  stopMeditation(true);fadeMusic();$('parkingInstruction').hidden=true;
  $('overlayValue').hidden=false;$('stage').classList.remove('parking-stage','rest-stage','countdown-stage');$('stage').classList.add('done-stage');
- cancelAnimationFrame(frame);state='done';$('dot').hidden=true;$('overlay').hidden=false;$('overlayValue').textContent='Готово';$('overlayCaption').textContent='Все выбранные установки пройдены.';$('timer').textContent='00:00';$('clockLabel').textContent='проработка завершена';$('progress').style.width='100%';updateState();
+ cancelAnimationFrame(frame);state='done';$('dot').hidden=true;$('overlay').hidden=false;$('overlayValue').textContent='Готово';$('overlayCaption').textContent=completionText;$('timer').textContent='00:00';$('clockLabel').textContent='проработка завершена';$('progress').style.width='100%';updateState();
 }
  function reset(){stopMeditation();cancelAnimationFrame(frame);state='idle';sequence=[];cursor=0;elapsed=0;phaseOffset=0;$('overlay').hidden=true;$('dot').hidden=false;$('progress').style.width='0%';$('timer').textContent=time(options.duration*1000);$('clockLabel').textContent='на один повтор';$('library').open=true;$('error').textContent='';motion(0);showBelief();updateState();setFlow('negative');}
 function applyStyle(){document.documentElement.dataset.style=options.style;fitText();}
