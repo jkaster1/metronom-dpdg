@@ -207,6 +207,11 @@ body.settings-open main{overflow:hidden}
 .flow-positive #flowHeading,.flow-positive #flowDescription{max-width:1100px;margin:12px auto}
 .flow-work #library,.flow-work footer{display:none!important}
 .flow-work #workInstruction{max-width:1100px;margin:0 auto;padding:14px 16px;text-align:center;font-size:clamp(18px,2.4vw,24px);line-height:1.45}
+/* Text stages must override the embedded metronome's fixed motion-field height. */
+.stage.parking-stage,.stage.countdown-stage,.stage.rest-stage,.stage.done-stage{height:auto!important;overflow:visible}
+body.embedded.parking-active:not(.dream-parking) .stage{min-height:clamp(260px,calc(var(--host-height,800px) * .42),520px)}
+body.embedded:not(.focus-mode) .stage.countdown-stage,body.embedded:not(.focus-mode) .stage.rest-stage{min-height:clamp(220px,calc(var(--host-height,800px) * .34),440px)}
+body.parking-active:not(.dream-parking) .stage.parking-stage .overlay{padding:28px 16px;gap:18px}
 </style>
 </head>
 <body class="flow-intro">
@@ -430,9 +435,10 @@ function updateState(message){
  $('repeatPrompt').hidden=part?.kind!=='grounding'||part.task===0||state==='done';
  if(inParking){$('parkingInstructionTitle').textContent=part.step==='intro'?parkingIntro:'';$('parkingInstructionText').textContent=part.kind==='positiveIntro'?'Теперь поработаем с новыми, суперпозитивными установками, которые вы выбрали на замену негативным. Нажмите «Далее», когда будете готовы.':part.kind==='dwelling'?'Побудьте в этом приятном состоянии столько, сколько захотите. Музыка продолжает играть. Когда будете готовы, нажмите «Далее».':part.kind==='grounding'?part.text:part.kind==='parking2'||part.kind==='meditation'?(parking.second||parkingDream):(parking.first||parkingMemory);$('parkingStart').hidden=state!=='parking';$('parkingStart').textContent=['parking','parking2','grounding','dwelling','positiveIntro'].includes(part.kind)?'Далее':'Начать';}
 }
+function leaveFocusForText(){if(document.body.classList.contains('focus-mode')||document.fullscreenElement){setFocus(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}}
 function enterStage(now){
  elapsed=0;started=now;phaseOffset=0;lastEdge=0;lastCountdown=0;
- if(cursor>=sequence.length){finish();return;}
+ if(cursor>=sequence.length){finish();return;}if(['parking','parkingMusic','eyesCue','positiveIntro','ready','parking2','meditation','dwelling','grounding'].includes(current().kind))leaveFocusForText();
  $('start').classList.remove('ready-pulse');
  if(current().kind==='ready'){state='parking';showBelief(current().job);$('currentMeta').textContent='Позитивные установки · продолжите, когда будете готовы';$('start').classList.add('ready-pulse');}
  else if(['grounding','dwelling'].includes(current().kind)){state='parking';$('selectedBelief').textContent='';}
@@ -461,6 +467,7 @@ function toggle(){
 }
 const completionText="Мы с вами прошли важный путь: уделили внимание тому, что вас тревожит, и поработали с новыми, поддерживающими установками.\n\nДайте себе время отдохнуть и бережно понаблюдайте за своим состоянием. Ощущения и темп изменений у каждого человека могут быть разными.\n\nЕсли в ближайшие дни появятся необычные сны, воспоминания или захочется поплакать или посмеяться, отнеситесь к себе с заботой. Можно сделать паузу и заметить, что вам сейчас нужно. Необязательно искать в каждой реакции признак изменений.\n\nЕсли тревога усиливается, переживания становятся тяжёлыми или вам трудно с ними справляться, прекратите практику и обратитесь к квалифицированному психологу или психотерапевту.\n\nУниверсального срока для повторения нет. Если вы работаете со специалистом, обсудите с ним, когда и как продолжить.\n\nСпасибо, что уделили себе это время. Пусть в вашей жизни становится больше спокойствия, заботы о себе и опоры.";
 function finish(){
+ leaveFocusForText();
  stopMeditation(true);fadeMusic();$('parkingInstruction').hidden=true;
  $('overlayValue').hidden=false;$('stage').classList.remove('parking-stage','rest-stage','countdown-stage');$('stage').classList.add('done-stage');
  cancelAnimationFrame(frame);state='done';$('dot').hidden=true;$('overlay').hidden=false;$('overlayValue').textContent='Готово';$('overlayCaption').textContent=completionText;$('timer').textContent='00:00';$('clockLabel').textContent='проработка завершена';$('progress').style.width='100%';updateState();
