@@ -138,13 +138,23 @@ body.embedded:not(.focus-mode) .current-copy{height:clamp(100px,calc(var(--host-
  .focus-mode .overlay{padding:24px 12px 4px;gap:3px}
  .focus-mode .overlay-value{font-size:clamp(24px,9dvh,40px)}.focus-mode .overlay-caption{font-size:11px}
 }
+/* Full-row selection keeps native keyboard/screen-reader semantics without a checkbox icon. */
+#library .belief-row label{position:relative;font-size:18px;line-height:1.25;cursor:pointer}
+#library .belief-row input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+#library .belief-row.is-selected{background:color-mix(in srgb,var(--panel) 84%,#72a58c);border-color:#729e88}
+#library .belief-row label:focus-within{outline:2px solid var(--text);outline-offset:3px;border-radius:3px}
+#library .belief-row input:disabled{cursor:default}
+#library .file-actions[hidden]{display:none!important}
+.flow-nav{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}
+#flowNext{grid-row:1;width:min(100%,360px);min-height:56px;font-size:19px;padding:12px 24px}
+#flowBack{grid-row:2;justify-self:start;min-width:0;min-height:40px;padding:6px 12px;font-size:13px}
 </style>
 </head>
 <body class="flow-intro">
 <main>
 <header><div class="brand"><span>↔</span>Метроном ДПДГ</div><div class="tag">В ВАШЕМ РИТМЕ</div></header>
-<section id="flowWelcome" class="flow-welcome"><h1>Начать проработку</h1><p>Сначала выберите установки, с которыми хотите поработать. Приложение проведёт вас по шагам.</p><button id="beginFlow" type="button">Начать</button></section>
-<section id="flowSelection"><p id="flowStepLabel" class="hint"></p><h1 id="flowHeading" class="flow-heading"></h1></section>
+<section id="flowWelcome" class="flow-welcome"><h1>Проработка установок и страхов</h1><button id="beginFlow" type="button">Начать проработку</button></section>
+<section id="flowSelection"><p id="flowStepLabel" class="hint"></p><h1 id="flowHeading" class="flow-heading"></h1><p id="flowDescription"></p></section>
 
 <section class="current-panel" aria-label="Текущая установка">
 <div id="currentMeta" class="current-meta">Выберите установки и нажмите «Начать»</div>
@@ -177,8 +187,8 @@ body.embedded:not(.focus-mode) .current-copy{height:clamp(100px,calc(var(--host-
 <form id="positiveForm" class="add-form"><label for="positiveText">Добавить позитивные установки</label><textarea rows="1" id="positiveText" placeholder="Одна установка в каждой строке" maxlength="10000" required></textarea><button type="submit" id="addPositive" aria-label="Добавить позитивные установки">Добавить</button></form>
 </section>
 <section class="parking-block" aria-labelledby="parking2Title"><h2 id="parking2Title">↳ Парковка 2</h2><label for="parking2Text">Сбывшаяся мечта</label><textarea id="parking2Text" rows="2" maxlength="2000" placeholder="Добавьте свой текст второй парковки"></textarea><p class="hint" id="groundingText"></p><p class="hint">Голос и музыка Suno звучат отдельно. После рассказа музыка продолжается столько, сколько нужно. Нажмите «Далее», когда будете готовы. Каждое завершающее задание также ждёт «Далее». Всё работает без интернета. Голос записан заранее: правки поля меняют текст на экране, но не аудиозапись.</p></section>
-<p class="hint">В работу идут только отмеченные галочками: негативные → парковка → позитивные → парковка 2.</p>
-<div class="file-actions"><button id="exportBeliefs" type="button">Сохранить в файл</button><button id="importBeliefs" type="button">Загрузить файл</button><input id="beliefFile" type="file" accept="application/json,.json" hidden></div>
+<p class="hint">В работу идут только выбранные установки: негативные → парковка → позитивные → парковка 2.</p>
+<div class="file-actions" hidden><button id="exportBeliefs" type="button">Сохранить в файл</button><button id="importBeliefs" type="button">Загрузить файл</button><input id="beliefFile" type="file" accept="application/json,.json" hidden></div>
 <div id="beliefMessage" class="message" role="status" aria-live="polite"></div>
 </div>
 </details>
@@ -271,11 +281,11 @@ function renderBeliefs(){
  for(const group of ['negative','positive']){
   const list=$(group+'List');list.replaceChildren();const rows=beliefs.filter(item=>item.group===group);$(group+'Count').textContent=String(rows.length);
   rows.forEach((item,index)=>{
-   const row=document.createElement('li');row.className='belief-row';
+   const row=document.createElement('li');row.className='belief-row';row.classList.toggle('is-selected',item.selected);
    const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=item.selected;check.disabled=active();check.setAttribute('aria-label','В проработку: '+item.text);
    const order=document.createElement('span');order.className='order';order.textContent=String(index+1)+'.';order.setAttribute('aria-hidden','true');
    const text=document.createElement('span');text.className='belief-copy';text.textContent=item.text;
-   check.addEventListener('change',()=>{if(active())return;item.selected=check.checked;saveBeliefs();updateSelection();});
+   check.addEventListener('change',()=>{if(active())return;item.selected=check.checked;row.classList.toggle('is-selected',item.selected);saveBeliefs();updateSelection();});
    label.append(check,order,text);
    const remove=document.createElement('button');remove.type='button';remove.className='delete-belief';remove.textContent='×';remove.setAttribute('aria-label','Удалить установку: '+item.text);remove.disabled=active();
    remove.addEventListener('click',()=>{if(active())return;beliefs=beliefs.filter(entry=>entry.id!==item.id);saveBeliefs('Установка удалена.');renderBeliefs();});
@@ -475,7 +485,8 @@ function setFlow(step){
  if(!['intro','negative','positive','work'].includes(step))return;
  flowStep=step;for(const value of ['intro','negative','positive','work'])document.body.classList.toggle('flow-'+value,step===value);
  $('flowStepLabel').textContent=step==='negative'?'Шаг 1 · Что хотите изменить':step==='positive'?'Шаг 2 · Чем хотите заменить':'';
- $('flowHeading').textContent=step==='negative'?'Выберите установки, которые хотели бы у себя поменять. Отметьте их галочками.':'Выберите позитивные установки, на которые вам хотелось бы заменить предыдущие негативные.';
+ $('flowHeading').textContent=step==='negative'?'Выберите установки и страхи, которые хотите проработать и заменить.':'Выберите позитивные установки, на которые вам хотелось бы заменить предыдущие негативные.';
+ $('flowDescription').textContent=step==='negative'?'Отметьте нужные установки. Приложение проведёт вас по шагам и поможет проработать негативные установки и страхи.':'Нажмите на установки, которые хотите взять в работу вместо негативных.';
  $('library').open=step==='negative'||step==='positive';if(step==='work')$('settings').open=false;
  $('flowNext').disabled=step==='positive'&&selectedItems().length===0;
  if(step!=='work'){setFocus(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
