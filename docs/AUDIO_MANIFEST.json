@@ -1,0 +1,58 @@
+{
+  "meditation": {
+    "file": "assets/parking2-voice.mp3",
+    "seconds": 72.7,
+    "bytes": 1164477,
+    "sha256": "f8895f393f7b69649b51bd7006b43f899e537813da4debd0931e6d594a9e5d34",
+    "peak": 0.75555,
+    "rms": 0.09987
+  },
+  "eyes": {
+    "file": "assets/open-eyes.mp3",
+    "seconds": 5.65,
+    "bytes": 91576,
+    "sha256": "00d4f2e3588101a5770af3623d670315e60f47498f5c38ff951af063b45ef183",
+    "peak": 0.75709,
+    "rms": 0.09841
+  },
+  "task0": {
+    "file": "assets/grounding-objects.mp3",
+    "seconds": 20.5,
+    "bytes": 328976,
+    "sha256": "62cb7ba5a03ccdd5e53d53fb57f42da3dae737e0b9aa72120175baf04bfc586d",
+    "peak": 0.79319,
+    "rms": 0.1
+  },
+  "task1": {
+    "file": "assets/grounding-colors.mp3",
+    "seconds": 14.5,
+    "bytes": 233264,
+    "sha256": "8bf7d6cb4940d448b2d2beeb43519f517733aef94f33764fd8fceb7e7f8f3bec",
+    "peak": 0.77666,
+    "rms": 0.09979
+  },
+  "task2": {
+    "file": "assets/grounding-sounds.mp3",
+    "seconds": 15.4,
+    "bytes": 247474,
+    "sha256": "d96d5f18576e1ce947a1558480e8a54493b43ba38a564416814d104a6db4dce8",
+    "peak": 0.69905,
+    "rms": 0.09972
+  },
+  "task3": {
+    "file": "assets/grounding-look.mp3",
+    "seconds": 29.0,
+    "bytes": 465231,
+    "sha256": "8e257f10527a0734c8bedaccb3feb257001cf351c73715a000025292472e1756",
+    "peak": 0.70072,
+    "rms": 0.09989
+  },
+  "music": {
+    "file": "assets/parking2-music-loop.mp3",
+    "seconds": 126.0,
+    "bytes": 2017114,
+    "sha256": "72aa5d9a77fea3eba9cd292785c57fbd5c249892842f70488f6eb7363efd9272",
+    "peak": 0.59331,
+    "rms": 0.1
+  }
+}
