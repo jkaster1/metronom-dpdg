@@ -205,6 +205,8 @@ body.settings-open main{overflow:hidden}
 #flowHeading,#flowDescription{margin:12px 0}
 .flow-positive #flowSelection{margin:18px calc(-1 * var(--pad)) 12px;width:calc(100% + 2 * var(--pad));max-width:none;border-radius:0;border-inline:0}
 .flow-positive #flowHeading,.flow-positive #flowDescription{max-width:1100px;margin:12px auto}
+.flow-work #library,.flow-work footer{display:none!important}
+.flow-work #workInstruction{max-width:1100px;margin:0 auto;padding:14px 16px;text-align:center;font-size:clamp(18px,2.4vw,24px);line-height:1.45}
 </style>
 </head>
 <body class="flow-intro">
@@ -217,13 +219,13 @@ body.settings-open main{overflow:hidden}
 <div id="currentMeta" class="current-meta">Выберите установки и нажмите «Начать»</div>
 <h1 class="current-copy" id="currentCopy"><span id="selectedBelief">Установка для проработки</span></h1>
 </section>
-<p id="workInstruction" class="work-instruction" hidden>Непрерывно повторяйте установку про себя или вслух и следите взглядом за точкой до конца отсчёта.</p>
 <section class="stage" id="stage" aria-label="Поле движения точки">
 <div class="stage-top"><span id="status" role="status" aria-live="polite">Готово к запуску</span></div>
 <div class="track"></div><div class="dot" id="dot" aria-hidden="true"></div>
 <div class="overlay" id="overlay" hidden><div id="overlayValue" class="overlay-value" role="timer"></div><div id="overlayCaption" class="overlay-caption"></div><section id="parkingInstruction" class="parking-block" hidden><h2 id="parkingInstructionTitle"></h2><p id="parkingInstructionText" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><button id="parkingStart" type="button">Начать</button><button id="repeatPrompt" type="button" hidden>Повторить задание</button></section></div>
 <div id="progress" class="progress"></div>
 </section>
+<p id="workInstruction" class="work-instruction" hidden>Непрерывно повторяйте установку про себя или вслух и следите взглядом за точкой до конца отсчёта.</p>
 <div class="toolbar">
 <div><div class="clock" id="timer" role="timer" aria-label="Осталось времени">00:45</div><div class="clock-label" id="clockLabel">на один повтор</div></div>
 <div class="actions"><button class="primary" id="start" disabled>Начать</button><button id="reset" disabled>Сбросить</button></div>
@@ -422,7 +424,7 @@ function updateState(message){
  $('status').textContent=message||(state==='idle'?'Готово к запуску':state==='done'?'Все выбранные установки завершены':state==='parking'?(part.kind==='parking2'?'Парковка 2 · завершение':'Парковка · запуск по кнопке'):state==='paused'?'Пауза':part.kind==='meditation'?'Парковка 2':part.kind==='parkingMusic'?'Парковка':part.kind==='countdown'?'Подготовка к повтору':part.kind==='rest'?'Перерыв':'Проработка · повтор '+part.job.repeat+' из '+part.job.repeats);
  lockControls();
  document.body.classList.toggle('session-active',active());document.body.classList.toggle('session-complete',state==='done');
- $('workInstruction').hidden=part?.kind!=='ready'||state==='done';$('workInstruction').textContent=part?.kind==='ready'?'Когда будете готовы, нажмите кнопку «Продолжить»':'';
+ const preparing=flowStep==='work'&&state==='idle';$('workInstruction').hidden=!preparing&&part?.kind!=='ready'||state==='done';$('workInstruction').textContent=preparing?beliefInstruction(selectedItems()[0]):part?.kind==='ready'?'Когда будете готовы, нажмите кнопку «Продолжить»':'';
  const inParking=part&&['parking','parkingMusic','parking2','meditation','eyesCue','grounding','dwelling','positiveIntro'].includes(part.kind)&&state!=='done';document.body.classList.toggle('parking-active',!!inParking);document.body.classList.toggle('dream-parking',!!part&&['parking2','meditation','dwelling','grounding'].includes(part.kind)&&state!=='done');document.body.classList.toggle('dream-speaking',part?.kind==='meditation'&&state!=='done');document.body.classList.toggle('positive-transition',part?.kind==='positiveIntro'&&state!=='done');document.body.classList.toggle('positive-ready',part?.kind==='ready'&&state!=='done');document.body.classList.toggle('first-parking',!!part&&['parking','parkingMusic','eyesCue','positiveIntro','ready'].includes(part.kind)&&state!=='done');document.body.classList.toggle('intro-parking',part?.kind==='parking'&&part.step==='intro'&&state!=='done');
  $('parkingInstruction').hidden=!inParking||!['parking','parking2','meditation','grounding','dwelling','positiveIntro'].includes(part.kind);
  $('repeatPrompt').hidden=part?.kind!=='grounding'||part.task===0||state==='done';
@@ -560,7 +562,7 @@ function setFlow(step){
  $('flowNext').disabled=step==='positive'&&selectedItems().length===0;
  if(step!=='work'){setFocus(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
  window.scrollTo(0,0);if(parent!==window)parent.postMessage({type:'metronom-scroll-top'},location.origin==='null'?'*':location.origin);
- fitBeliefInputs();fitText();
+ fitBeliefInputs();fitText();if(step==='work')updateState();
 }
 $('beginFlow').addEventListener('click',()=>setFlow('negative'));
 $('flowBack').addEventListener('click',()=>setFlow(flowStep==='positive'?'negative':'intro'));

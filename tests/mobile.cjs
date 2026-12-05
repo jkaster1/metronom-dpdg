@@ -1,5 +1,5 @@
 const {chromium,webkit}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
-const workspace=async page=>page.evaluate(()=>{if(typeof setFlow==='function'){setFlow('work');document.getElementById('library').open=true;fitBeliefInputs();}});
+const workspace=async page=>page.evaluate(()=>{if(typeof setFlow==='function'){setFlow('work');document.getElementById('library').open=true;const style=document.createElement('style');style.textContent='.flow-work #library{display:block!important}';document.head.append(style);fitBeliefInputs();}});
 const fs=require('fs'),path=require('path'),http=require('http'),assert=require('assert/strict');
 const input=process.env.METRONOM_HTML||path.join(__dirname,'../index.html');
 const output=process.env.METRONOM_ARTIFACTS||fs.mkdtempSync(path.join(require('os').tmpdir(),'metronom-mobile-'));
