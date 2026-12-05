@@ -193,13 +193,25 @@ body.settings-open main{overflow:hidden}
 .session-complete .toolbar{display:flex;justify-content:center}
 .session-complete .toolbar>div:first-child{display:none}
 .session-complete #start{width:min(360px,100%);flex:0 1 360px;min-height:56px;font-size:19px}
+.brand{font-size:16px;font-weight:600;line-height:1.2;letter-spacing:-.2px}
+.brand span{margin-right:4px}
+#flowBack{display:none;grid-row:auto;min-width:0;min-height:44px;padding:4px 6px;font-size:13px;gap:4px;align-items:center;justify-self:start;background:transparent;border-color:transparent;white-space:nowrap}
+#flowBack span:first-child{font-size:20px}
+.flow-negative header,.flow-positive header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.flow-negative #flowBack,.flow-positive #flowBack{display:inline-flex}
+#flowStepLabel{font-size:18px;font-weight:600;line-height:1.4;color:var(--text);margin:0 0 12px}
+.flow-intro #flowStepLabel,.flow-work #flowStepLabel{display:none}
+#flowHeading,#flowDescription,.flow-positive #flowHeading,.flow-positive #flowDescription{font-family:inherit;font-size:clamp(23px,3vw,32px);font-weight:500;line-height:1.4}
+#flowHeading,#flowDescription{margin:12px 0}
+.flow-positive #flowSelection{margin:18px calc(-1 * var(--pad)) 12px;width:calc(100% + 2 * var(--pad));max-width:none;border-radius:0;border-inline:0}
+.flow-positive #flowHeading,.flow-positive #flowDescription{max-width:1100px;margin:12px auto}
 </style>
 </head>
 <body class="flow-intro">
 <main>
-<header><div class="brand"><span>↔</span>Метроном ДПДГ</div><div class="top-actions"><button id="fullscreen" type="button" aria-label="Развернуть на весь экран" title="Развернуть на весь экран" aria-pressed="false">⛶</button><button id="toggleSettings" type="button" aria-label="Настройки" title="Настройки" aria-controls="settings" aria-expanded="false">⚙</button></div></header>
+<header><button id="flowBack" type="button" aria-label="Назад"><span aria-hidden="true">←</span><span>назад</span></button><div class="brand"><span>↔</span>Метроном ДПДГ</div><div class="top-actions"><button id="fullscreen" type="button" aria-label="Развернуть на весь экран" title="Развернуть на весь экран" aria-pressed="false">⛶</button><button id="toggleSettings" type="button" aria-label="Настройки" title="Настройки" aria-controls="settings" aria-expanded="false">⚙</button></div></header>
 <section id="flowWelcome" class="flow-welcome"><h1>Проработка установок и страхов</h1><button id="beginFlow" type="button">Начать проработку</button></section>
-<section id="flowSelection"><p id="flowStepLabel" class="hint"></p><h1 id="flowHeading" class="flow-heading"></h1><p id="flowDescription"></p></section>
+<p id="flowStepLabel" class="hint"></p><section id="flowSelection"><h1 id="flowHeading" class="flow-heading"></h1><p id="flowDescription"></p></section>
 
 <section class="current-panel" aria-label="Текущая установка">
 <div id="currentMeta" class="current-meta">Выберите установки и нажмите «Начать»</div>
@@ -237,7 +249,7 @@ body.settings-open main{overflow:hidden}
 <div id="beliefMessage" class="message" role="status" aria-live="polite"></div>
 </div>
 </details>
-<nav id="flowNav" class="flow-nav" aria-label="Шаги проработки"><button id="flowBack" type="button">Назад</button><button id="flowNext" type="button">Далее</button></nav>
+<nav id="flowNav" class="flow-nav" aria-label="Шаги проработки"><button id="flowNext" type="button">Далее</button></nav>
 <details id="settings">
 <summary>Настройки</summary>
 <div class="settings-body">
@@ -541,7 +553,7 @@ window.addEventListener('resize',()=>{fitBeliefInputs();fitText();});
 function setFlow(step){
  if(!['intro','negative','positive','work'].includes(step))return;
  flowStep=step;for(const value of ['intro','negative','positive','work'])document.body.classList.toggle('flow-'+value,step===value);
- $('flowStepLabel').textContent=step==='negative'?'Шаг 1 · Что хотите изменить':step==='positive'?'Шаг 2 · Чем хотите заменить':'';
+ $('flowStepLabel').textContent=step==='negative'?'Шаг 1':step==='positive'?'Шаг 2':'';
  $('flowHeading').textContent=step==='negative'?'Выберите установки и страхи, которые хотите проработать и заменить.':'Выберите позитивные установки, которыми вы хотите заменить предыдущие негативные установки.';
  $('flowDescription').textContent=step==='negative'?'Отметьте нужные установки. Приложение проведёт вас по шагам и поможет проработать негативные установки и страхи.':'Нажмите на установки, которые хотите взять в работу вместо негативных.';
  $('library').open=step==='negative'||step==='positive';if(step==='work')$('settings').open=false;
