@@ -294,9 +294,19 @@ html[data-style="turquoise"] #flowNext{background:#087e94;color:white;border-col
 .session-complete .done-stage .overlay-caption p{margin:0;text-align:center}
 .session-complete .done-stage .overlay-caption p+p::before{content:"";display:block;width:9px;height:9px;margin:12px auto;transform:rotate(45deg);background:linear-gradient(135deg,#e1ffff,#55c9c4 55%,#159aaf);border:1px solid #8adbd9;box-shadow:0 0 7px #65d0d855}
 @media(min-width:1000px){.session-complete .done-stage .overlay-caption{font-size:clamp(16px,1.2vw,20px)}}
+
+.page-loading main{visibility:hidden!important;pointer-events:none}
+#pageLoader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#fff,#dcf4f7 65%,#ccecf2);color:#075564}
+#pageLoader[hidden]{display:none}
+.loader-card{width:min(320px,80vw);display:grid;justify-items:center;gap:14px;text-align:center;font-size:18px}
+.loader-card p{margin:0}.loader-crystal{font-size:42px;color:#48bfc3;text-shadow:0 0 25px #fff}
+#loadProgress{width:100%;height:8px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:#c7e4e9}
+#loadProgress::-webkit-progress-bar{background:#c7e4e9;border-radius:20px}#loadProgress::-webkit-progress-value{background:linear-gradient(90deg,#77d9d4,#1595ad);border-radius:20px}#loadProgress::-moz-progress-bar{background:#1595ad}
+#loadPercent{font-variant-numeric:tabular-nums;font-size:15px}
 </style>
 </head>
-<body class="flow-intro">
+<body class="flow-intro page-loading">
+<div id="pageLoader" role="status" aria-live="polite"><div class="loader-card"><span class="loader-crystal" aria-hidden="true">◆</span><p id="loadLabel">Готовим пространство</p><progress id="loadProgress" max="100" value="0" aria-label="Загрузка страницы"></progress><span id="loadPercent">0%</span><button id="loadRetry" hidden type="button">Повторить загрузку</button></div></div>
 <main>
 <header><button id="flowBack" type="button" aria-label="Назад"><span aria-hidden="true">←</span><span>назад</span></button><div class="brand"><span>↔</span>Метроном ДПДГ</div><div class="top-actions"><button id="fullscreen" type="button" aria-label="Развернуть на весь экран" title="Развернуть на весь экран" aria-pressed="false">⛶</button><button id="toggleSettings" type="button" aria-label="Настройки" title="Настройки" aria-controls="settings" aria-expanded="false">⚙</button></div></header>
 <section id="flowWelcome" class="flow-welcome">
@@ -825,7 +835,7 @@ const flowSpeed = 112;
       (.61 + .22 * Math.sin(index + time * 1.15) ** 2));
   });
 }
- function shouldRun(){return enabled&&flowStep==='intro'&&!document.hidden;}
+ function shouldRun(){return !document.body.classList.contains('page-loading')&&enabled&&flowStep==='intro'&&!document.hidden;}
  function render(now){if(!shouldRun()){animationFrame=0;return;}playing=true;renderFrame(now);animationFrame=requestAnimationFrame(render);}
  function update(){cancelAnimationFrame(animationFrame);animationFrame=0;last=performance.now();playing=shouldRun();button.textContent=enabled?'Ⅱ':'▷';button.setAttribute('aria-pressed',String(enabled));button.setAttribute('aria-label',enabled?'Приостановить анимацию':'Включить анимацию');button.title=button.getAttribute('aria-label');renderFrame(last);if(playing)animationFrame=requestAnimationFrame(render);}
  button.addEventListener('click',()=>{enabled=!enabled;update()});document.addEventListener('visibilitychange',update);const reduceChanged=()=>{if(preference.matches)enabled=false;update()};if(preference.addEventListener)preference.addEventListener('change',reduceChanged);else preference.addListener(reduceChanged);
@@ -834,6 +844,25 @@ const flowSpeed = 112;
 })();
 
 renderBeliefs();previewSettings();showBelief();updateState();renderParking();setFlow('intro');
+
+
+// Percent counts prepared visual resources, including decoding, rather than a synthetic timer.
+(async function preparePage(){
+ const progress=$('loadProgress'),percent=$('loadPercent');
+ const urls=new Set([...document.images].map(img=>img.currentSrc||img.src).filter(Boolean));
+ const bg=getComputedStyle(document.querySelector('.flow-welcome')).backgroundImage;
+ for(const match of bg.matchAll(/url\(["']?(.*?)["']?\)/g))urls.add(match[1]);
+ let completed=0;const total=urls.size+1;
+ function advance(){completed++;const value=Math.round(completed/total*100);progress.value=value;percent.textContent=value+'%';}
+ try{
+  await Promise.all([...urls].map(async src=>{const img=new Image();img.src=src;await img.decode();advance();}).concat([(async()=>{await document.fonts.ready;advance();})()]));
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  document.body.classList.remove('page-loading');$('pageLoader').hidden=true;landingAnimation.update();
+ }catch{
+  $('loadLabel').textContent='Не удалось загрузить изображения. Проверьте соединение и попробуйте ещё раз.';
+  $('loadRetry').hidden=false;$('loadRetry').onclick=()=>location.reload();
+ }
+})();
 
 // The server injects this endpoint only into the authenticated Dash amo version.
 const syncEndpoint=document.querySelector('meta[name="metronom-sync"]')?.content;
