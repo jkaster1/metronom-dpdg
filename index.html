@@ -683,7 +683,7 @@ function setFlow(step){
  fitBeliefInputs();fitText();if(step==='work')updateState();landingAnimation?.update();
 }
 $('beginFlow').addEventListener('click',()=>setFlow('negative'));
-$('flowBack').addEventListener('click',()=>setFlow(flowStep==='positive'?'negative':'intro');});
+$('flowBack').addEventListener('click',()=>{if(flowStep==='work'&&active()){reset();return;}setFlow(flowStep==='positive'?'negative':'intro');});
 $('flowNext').addEventListener('click',()=>{if(flowStep==='negative')setFlow('positive');else if(selectedItems().length)setFlow('work');});
 $('editSelection').addEventListener('click',()=>{if(!active())setFlow('negative');});
 
