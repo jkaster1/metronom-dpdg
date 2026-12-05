@@ -325,6 +325,12 @@ html[data-style="turquoise"] .flow-positive #flowSelection #flowHeading,html[dat
 #library .belief-group{border:0!important;border-left:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:14px 0!important}
 #library .group-title{border-bottom:0!important;padding-bottom:4px}
 #library li{box-shadow:none!important;border-radius:6px!important;border:0!important;border-bottom:1px solid var(--line)!important}
+
+.flow-work .stage-top{display:none!important}
+#movingHint{text-align:center;font-size:16px;line-height:1.4;margin:12px auto 4px;color:var(--muted);max-width:740px;padding:0 16px}
+.flow-work #start{min-width:260px;min-height:60px;font-size:22px}
+.flow-work .toolbar .actions{margin-inline:auto}
+.flow-work #currentMeta,.flow-work #clockLabel{display:none!important}
 </style>
 </head>
 <body class="flow-intro page-loading">
@@ -388,6 +394,7 @@ html[data-style="turquoise"] .flow-positive #flowSelection #flowHeading,html[dat
 <div id="progress" class="progress"></div>
 </section>
 <p id="workInstruction" class="work-instruction" hidden>Непрерывно повторяйте установку про себя или вслух и следите взглядом за точкой до конца отсчёта.</p>
+<p id="movingHint" hidden>Следите за кругом и повторяйте установку про себя или вслух</p>
 <div class="toolbar">
 <div><div class="clock" id="timer" role="timer" aria-label="Осталось времени">00:45</div><div class="clock-label" id="clockLabel">на один повтор</div></div>
 <div class="actions"><button class="primary" id="start" disabled>Начать</button><button id="reset" disabled>Сбросить</button></div>
@@ -497,7 +504,7 @@ function fitText(){
 }
 function showBelief(job){
  const first=selectedItems()[0],item=job||first;
- $('selectedBelief').textContent=item?item.text:'Установка для проработки';
+ $('selectedBelief').textContent=item?item.text.replace(/[.。]+\s*$/u,''):'Установка для проработки';
  $('currentMeta').textContent=job?(job.group==='negative'?'Негативные':'Позитивные')+' · Установка '+job.number+' из '+job.total+' · Повтор '+job.repeat+' из '+job.repeats:first?'Выбрано установок: '+selectedItems().length+' · Первая для проработки':'Выберите установки и нажмите «Начать»';
  fitText();
 }
@@ -592,7 +599,7 @@ function updateState(message){
  const preparing=flowStep==='work'&&state==='idle';$('workInstruction').hidden=!preparing&&part?.kind!=='ready'||state==='done';$('workInstruction').textContent=preparing?beliefInstruction(selectedItems()[0]):part?.kind==='ready'?'Когда будете готовы, нажмите кнопку «Продолжить»':'';
  const inParking=part&&['parking','parkingMusic','parking2','meditation','eyesCue','grounding','dwelling','positiveIntro'].includes(part.kind)&&state!=='done';document.body.classList.toggle('parking-active',!!inParking);document.body.classList.toggle('dream-parking',!!part&&['parking2','meditation','dwelling','grounding'].includes(part.kind)&&state!=='done');document.body.classList.toggle('dream-speaking',part?.kind==='meditation'&&state!=='done');document.body.classList.toggle('positive-transition',part?.kind==='positiveIntro'&&state!=='done');document.body.classList.toggle('positive-ready',part?.kind==='ready'&&state!=='done');document.body.classList.toggle('first-parking',!!part&&['parking','parkingMusic','eyesCue','positiveIntro','ready'].includes(part.kind)&&state!=='done');document.body.classList.toggle('intro-parking',part?.kind==='parking'&&part.step==='intro'&&state!=='done');
  $('parkingInstruction').hidden=!inParking||!['parking','parking2','meditation','grounding','dwelling','positiveIntro'].includes(part.kind);
- $('repeatPrompt').hidden=true;
+ $('repeatPrompt').hidden=true;$('movingHint').hidden=part?.kind!=='work'||!['running','paused'].includes(state);
  $('audioPause').hidden=!part||!['meditation','eyesCue','grounding','parkingMusic'].includes(part.kind)||state==='done';$('audioPause').textContent=state==='paused'?'▶ Продолжить':'Ⅱ Пауза';
  if(inParking){$('parkingInstructionTitle').textContent=part.step==='intro'?parkingIntro:'';$('parkingInstructionText').textContent=part.kind==='positiveIntro'?'Теперь поработаем с новыми, суперпозитивными установками, которые вы выбрали на замену негативным. Нажмите «Далее», когда будете готовы.':part.kind==='dwelling'?'Побудьте в этом приятном состоянии столько, сколько захотите. Музыка продолжает играть. Когда будете готовы, нажмите «Далее».':part.kind==='grounding'?part.text:part.kind==='parking2'||part.kind==='meditation'?(parking.second||parkingDream):(parking.first||parkingMemory);$('parkingStart').hidden=state!=='parking';$('parkingStart').textContent=['parking','parking2','grounding','dwelling','positiveIntro'].includes(part.kind)?'Далее':'Начать';}
 }
