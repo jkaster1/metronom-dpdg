@@ -285,6 +285,15 @@ html[data-style="turquoise"] #flowNext{background:#087e94;color:white;border-col
 .flow-negative #flowSelection{padding-top:150px!important}
 #negativeKnot{display:none}.flow-negative #negativeKnot{display:block;position:absolute;top:14px;left:50%;transform:translateX(-50%);width:130px;height:120px;border-radius:50%;overflow:hidden}
 .flow-positive #positiveRibbon{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:.25;z-index:-1;pointer-events:none}#positiveRibbon{display:none}
+#audioPause{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:1000;padding:10px 18px;border-radius:20px;box-shadow:0 3px 14px #06465322;background:#edf9fa;color:#075766}body.parking-active{padding-bottom:80px}
+
+.session-complete .done-stage .overlay{padding:20px clamp(16px,3vw,44px);gap:14px}
+.session-complete .done-stage .overlay-value{font-size:clamp(25px,3.2vw,44px);line-height:1.15;max-width:1300px}
+.session-complete .done-stage .overlay-caption{max-width:1500px;width:100%;font-size:clamp(16px,1.35vw,21px);line-height:1.38;white-space:normal}
+.session-complete .done-stage .overlay-caption h2{text-align:center;font-size:1.12em;margin:0 0 14px}
+.session-complete .done-stage .overlay-caption p{margin:0;text-align:center}
+.session-complete .done-stage .overlay-caption p+p::before{content:"";display:block;width:9px;height:9px;margin:12px auto;transform:rotate(45deg);background:linear-gradient(135deg,#e1ffff,#55c9c4 55%,#159aaf);border:1px solid #8adbd9;box-shadow:0 0 7px #65d0d855}
+@media(min-width:1000px){.session-complete .done-stage .overlay-caption{font-size:clamp(16px,1.2vw,20px)}}
 </style>
 </head>
 <body class="flow-intro">
@@ -391,6 +400,7 @@ html[data-style="turquoise"] #flowNext{background:#087e94;color:white;border-col
 <div id="error" class="error" role="alert"></div>
 <footer>Пробел — начать / пауза / продолжить · Esc — пауза и выход из полного экрана. В Dash amo установки хранятся в общем списке. Автономный файл сохраняет их на этом устройстве. Вспомогательный инструмент, не самостоятельная терапия.</footer>
 </main>
+<button id="audioPause" type="button" hidden aria-label="Приостановить озвучку">Ⅱ Пауза</button>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -551,6 +561,7 @@ function updateState(message){
  const inParking=part&&['parking','parkingMusic','parking2','meditation','eyesCue','grounding','dwelling','positiveIntro'].includes(part.kind)&&state!=='done';document.body.classList.toggle('parking-active',!!inParking);document.body.classList.toggle('dream-parking',!!part&&['parking2','meditation','dwelling','grounding'].includes(part.kind)&&state!=='done');document.body.classList.toggle('dream-speaking',part?.kind==='meditation'&&state!=='done');document.body.classList.toggle('positive-transition',part?.kind==='positiveIntro'&&state!=='done');document.body.classList.toggle('positive-ready',part?.kind==='ready'&&state!=='done');document.body.classList.toggle('first-parking',!!part&&['parking','parkingMusic','eyesCue','positiveIntro','ready'].includes(part.kind)&&state!=='done');document.body.classList.toggle('intro-parking',part?.kind==='parking'&&part.step==='intro'&&state!=='done');
  $('parkingInstruction').hidden=!inParking||!['parking','parking2','meditation','grounding','dwelling','positiveIntro'].includes(part.kind);
  $('repeatPrompt').hidden=true;
+ $('audioPause').hidden=!part||!['meditation','eyesCue','grounding','parkingMusic'].includes(part.kind)||state==='done';$('audioPause').textContent=state==='paused'?'▶ Продолжить':'Ⅱ Пауза';
  if(inParking){$('parkingInstructionTitle').textContent=part.step==='intro'?parkingIntro:'';$('parkingInstructionText').textContent=part.kind==='positiveIntro'?'Теперь поработаем с новыми, суперпозитивными установками, которые вы выбрали на замену негативным. Нажмите «Далее», когда будете готовы.':part.kind==='dwelling'?'Побудьте в этом приятном состоянии столько, сколько захотите. Музыка продолжает играть. Когда будете готовы, нажмите «Далее».':part.kind==='grounding'?part.text:part.kind==='parking2'||part.kind==='meditation'?(parking.second||parkingDream):(parking.first||parkingMemory);$('parkingStart').hidden=state!=='parking';$('parkingStart').textContent=['parking','parking2','grounding','dwelling','positiveIntro'].includes(part.kind)?'Далее':'Начать';}
 }
 function leaveFocusForText(){if(document.body.classList.contains('focus-mode')||document.fullscreenElement){setFocus(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}}
@@ -583,12 +594,12 @@ function toggle(){
  stopMeditation();sequence=buildSequence();if(!sequence.length){$('library').open=true;$('error').textContent='Отметьте галочками установки для проработки.';return;}
  store(settingsKey,options);$('error').textContent='';enableAudio(true);state='running';cursor=0;$('library').open=false;$('settings').open=false;enterStage(performance.now());frame=requestAnimationFrame(tick);
 }
-const completionText="Мы с вами прошли важный путь: уделили внимание тому, что вас тревожит, и поработали с новыми, поддерживающими установками.\n\nДайте себе время отдохнуть и бережно понаблюдайте за своим состоянием. Ощущения и темп изменений у каждого человека могут быть разными.\n\nЕсли в ближайшие дни появятся необычные сны, воспоминания или захочется поплакать или посмеяться, отнеситесь к себе с заботой. Можно сделать паузу и заметить, что вам сейчас нужно. Необязательно искать в каждой реакции признак изменений.\n\nЕсли тревога усиливается, переживания становятся тяжёлыми или вам трудно с ними справляться, прекратите практику и обратитесь к квалифицированному психологу или психотерапевту.\n\nУниверсального срока для повторения нет. Если вы работаете со специалистом, обсудите с ним, когда и как продолжить.\n\nСпасибо, что уделили себе это время. Пусть в вашей жизни становится больше спокойствия, заботы о себе и опоры.";
+const completionText="Мы с вами прошли важный путь: уделили внимание тому, что вас тревожит, и поработали с новыми, поддерживающими установками.\n\nДайте себе время отдохнуть и бережно понаблюдайте за своим состоянием. Ощущения и темп изменений у каждого человека могут быть разными.\n\nЕсли в ближайшие дни появятся необычные сны, воспоминания или захочется поплакать или посмеяться, отнеситесь к себе с заботой. Можно сделать паузу и заметить, что вам сейчас нужно. Необязательно искать в каждой реакции признак изменений.\n\nУниверсального срока для повторения нет. Если вы работаете со специалистом, обсудите с ним, когда и как продолжить.\n\nСпасибо, что уделили себе это время. Пусть в вашей жизни становится больше спокойствия, заботы о себе и опоры.";
 function finish(){
  leaveFocusForText();
  stopMeditation(true);fadeMusic();$('parkingInstruction').hidden=true;
  $('overlayValue').hidden=false;$('stage').classList.remove('parking-stage','rest-stage','countdown-stage');$('stage').classList.add('done-stage');
- cancelAnimationFrame(frame);state='done';$('dot').hidden=true;$('overlay').hidden=false;$('overlayValue').textContent='Готово';$('overlayCaption').textContent=completionText;$('timer').textContent='00:00';$('clockLabel').textContent='проработка завершена';$('progress').style.width='100%';updateState();
+ cancelAnimationFrame(frame);state='done';$('dot').hidden=true;$('overlay').hidden=false;$('overlayValue').textContent='Поздравляю, ты прошёл путь трансформации';$('overlayCaption').replaceChildren();const important=document.createElement('h2');important.textContent='Это важно прочитать';$('overlayCaption').append(important);for(const text of completionText.split('\n\n')){const paragraph=document.createElement('p');paragraph.textContent=text;$('overlayCaption').append(paragraph);}$('timer').textContent='00:00';$('clockLabel').textContent='проработка завершена';$('progress').style.width='100%';updateState();
 }
  function reset(){stopMeditation();cancelAnimationFrame(frame);state='idle';sequence=[];cursor=0;elapsed=0;phaseOffset=0;$('overlay').hidden=true;$('dot').hidden=false;$('progress').style.width='0%';$('timer').textContent=time(options.duration*1000);$('clockLabel').textContent='на один повтор';$('library').open=true;$('error').textContent='';motion(0);showBelief();updateState();setFlow('negative');}
 function applyStyle(){document.documentElement.dataset.style=options.style;fitText();}
@@ -654,6 +665,15 @@ function resumeRecorded(){
  const token=recordingGeneration;recordedPlayer.play().catch(()=>{if(token===recordingGeneration&&active())recordingError();});
 }
 function startMeditation(){startRecorded('meditation');playMusic();}
+$('audioPause').addEventListener('click',()=>{
+ if(current()?.kind==='grounding'){
+  if(recordedPlayer.ended)return;
+  if(recordedPlayer.paused){resumeRecorded();playMusic();}else{recordedPlayer.pause();musicPlayer.pause();}
+ }else toggle();
+});
+for(const event of ['play','pause','ended'])recordedPlayer.addEventListener(event,()=>{
+ if(current()?.kind==='grounding'){$('audioPause').hidden=recordedPlayer.ended;$('audioPause').textContent=recordedPlayer.paused?'▶ Продолжить':'Ⅱ Пауза';}
+});
 $('parkingStart').addEventListener('click',toggle);
 $('repeatPrompt').addEventListener('click',()=>{if(current()?.kind==='grounding')startRecorded('task'+current().task);});
 $('previewSound').addEventListener('click',()=>{enableAudio();if(audio)audio.resume().then(()=>playSound(0)).catch(()=>{});});
