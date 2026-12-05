@@ -164,9 +164,9 @@ body.embedded:not(.focus-mode) .current-copy{height:clamp(100px,calc(var(--host-
 <details id="library" open>
 <summary>Установки для проработки <span id="selectionCount" class="hint"></span></summary>
 <div class="library-body">
-<p id="beliefStorageStatus" class="belief-storage-status">Новые установки сохраняются автоматически в этом браузере.</p>
+<p id="beliefStorageStatus" class="belief-storage-status" hidden>Новые установки сохраняются автоматически в этом браузере.</p>
 <section class="belief-group negative-group" aria-labelledby="negativeTitle">
-<div class="group-title"><div class="group-heading"><span class="group-icon" aria-hidden="true">−</span><h2 id="negativeTitle">Негативные установки</h2><span id="negativeCount" class="group-count">0</span></div><small>Сначала</small></div>
+<div class="group-title"><div class="group-heading"><span class="group-icon" aria-hidden="true">−</span><h2 id="negativeTitle">Негативные установки</h2><span id="negativeCount" class="group-count">0</span></div></div>
 <ol id="negativeList" aria-label="Негативные установки"></ol><p id="negativeEmpty" class="empty">Пока нет установок. Добавьте свои ниже.</p>
 <form id="negativeForm" class="add-form"><label for="negativeText">Добавить негативные установки</label><textarea rows="1" id="negativeText" placeholder="Одна установка в каждой строке" maxlength="10000" required></textarea><button type="submit" id="addNegative" aria-label="Добавить негативные установки">Добавить</button></form>
 </section>
