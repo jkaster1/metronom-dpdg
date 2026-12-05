@@ -1,0 +1,7 @@
+# Правки иллюстрации и движения
+
+05.12.2026. Встроенный imagegen использован для создания чистой фоновой версии assets/landing-background-clean.png. Исторические растры сохранены отдельно. Чистый фон убирает только неподвижный дым и верхние служебные надписи; анимированный слой клубка продолжает использовать прежнюю картинку с дымом. Так движущийся дым сохранён.
+
+Финальный промпт: «Precise local cleanup of this exact1536x1024 image. Remove ONLY the entire small top-left navigation mark (the turquoise droplet/rings logo and the words Разбери свои страхи) and the small top-right words О методике. Replace those two small top areas with matching clean pale blue sky and soft clouds. Everything else must remain exactly aligned and visually unchanged: the main headline, subtitle, central button, black tangled ball with the word СТРАХ, every thin strand, glass ring, turquoise luminous wave, sun, bottom quotations and all other details. No smoke is to be added to this background plate. Keep original framing, colors and1536x1024 dimensions. Do not redesign.»
+
+Предыдущий локальный шаг убрал из фона неподвижный дым слева/сверху клубка и старые плашки До/После. Рабочие подписи сделаны HTML. SVG:43вертикальные полосы заменены одним непрерывно деформируемым изображением, области траектории у кольца перекрываются. Иллюстрация вписана с верхним/нижним отступом, без обрезания солнца и прижатого к краю кольца.
