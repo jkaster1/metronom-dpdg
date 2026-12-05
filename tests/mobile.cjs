@@ -23,14 +23,14 @@ fs.mkdirSync(output,{recursive:true});
     await page.locator('#positiveText').fill('Я выбираю заботу о себе');await page.locator('#addPositive').click();
     await page.reload();await workspace(page);assert.equal(await page.locator('#negativeList input').count(),2);assert.equal(await page.locator('#positiveList input').count(),1);
     assert.deepEqual(await overflow(),[],`${label} long text overflow ${width}`);
-    for(const id of ['addNegative','addPositive','exportBeliefs','importBeliefs','fullscreen'])assert.ok((await page.locator('#'+id).boundingBox()).height>=44,`${id} touch target`);
+    for(const id of ['addNegative','addPositive','fullscreen','toggleSettings'])assert.ok((await page.locator('#'+id).boundingBox()).height>=44,`${id} touch target`);
     const primary=await page.locator('#start').boundingBox();await page.locator('#start').click();assert.equal(await page.locator('#start').innerText(),'Пауза');assert.equal((await page.locator('#start').boundingBox()).width,primary.width);await page.locator('#start').click();assert.equal(await page.locator('#start').innerText(),'Продолжить');assert.equal((await page.locator('#start').boundingBox()).width,primary.width);
     await page.locator('#fullscreen').click();await page.waitForTimeout(100);
     assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('focus-mode')));
-    const visible=await page.evaluate(()=>{const ids=['stage','fullscreen','start','reset','currentCopy'];return ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return {id,x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}})});
+    const visible=await page.evaluate(()=>{const ids=['stage','fullscreen','start','currentCopy'];return ids.map(id=>{const r=document.getElementById(id).getBoundingClientRect();return {id,x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}})});
     for(const r of visible){assert.ok(r.height>0&&r.x>=-.6&&r.right<=width+.6,`${label} focus horizontal clipping ${width}x${height} ${JSON.stringify(r)}`)}
-    for(const id of ['start','reset','fullscreen']){await page.locator('#'+id).scrollIntoViewIfNeeded();const r=await page.locator('#'+id).boundingBox();assert.ok(r.y>=-.6&&r.y+r.height<=height+1,`${label} unreachable focus control ${id} ${width}x${height}`);}
-    await page.locator('#fullscreen').click();assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('focus-mode')),false);await page.locator('#reset').click();await workspace(page);
+    for(const id of ['start','fullscreen','toggleSettings']){await page.locator('#'+id).scrollIntoViewIfNeeded();const r=await page.locator('#'+id).boundingBox();assert.ok(r.y>=-.6&&r.y+r.height<=height+1,`${label} unreachable focus control ${id} ${width}x${height}`);}
+    await page.locator('#fullscreen').click();assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('focus-mode')),false);await page.evaluate(()=>reset());await workspace(page);
     // Text enlargement must not be hidden by main's overflow rule.
     await page.addStyleTag({content:'#library h2{font-size:30px!important}#library .add-form label{font-size:26px!important}#library .file-actions button{font-size:24px!important}'});assert.deepEqual(await overflow(),[],`${label} enlarged text overflow ${width}`);
     if(width===390){await page.screenshot({path:path.join(output,label+'-390-enlarged.png'),fullPage:true});await page.reload();await workspace(page);await page.screenshot({path:path.join(output,label+'-390.png'),fullPage:true});}

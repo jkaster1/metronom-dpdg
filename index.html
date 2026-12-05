@@ -138,9 +138,9 @@ body.embedded:not(.focus-mode) .current-copy{height:clamp(100px,calc(var(--host-
  .focus-mode .overlay{padding:24px 12px 4px;gap:3px}
  .focus-mode .overlay-value{font-size:clamp(24px,9dvh,40px)}.focus-mode .overlay-caption{font-size:11px}
 }
-/* Full-row selection keeps native keyboard/screen-reader semantics without a checkbox icon. */
+/* Full-row selection with native checkbox and keyboard/screen-reader semantics. */
 #library .belief-row label{position:relative;font-size:18px;line-height:1.25;cursor:pointer}
-#library .belief-row input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+#library .belief-row input[type=checkbox]{position:static;width:16px;height:16px;flex:0 0 16px;margin:0;opacity:1;cursor:pointer;accent-color:#729e88}
 #library .belief-row.is-selected{background:color-mix(in srgb,var(--panel) 84%,#72a58c);border-color:#729e88}
 #library .belief-row label:focus-within{outline:2px solid var(--text);outline-offset:3px;border-radius:3px}
 #library .belief-row input:disabled{cursor:default}
@@ -148,11 +148,48 @@ body.embedded:not(.focus-mode) .current-copy{height:clamp(100px,calc(var(--host-
 .flow-nav{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px}
 #flowNext{grid-row:1;width:min(100%,360px);min-height:56px;font-size:19px;padding:12px 24px}
 #flowBack{grid-row:2;justify-self:start;min-width:0;min-height:40px;padding:6px 12px;font-size:13px}
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.top-actions button{width:44px;height:44px;min-width:44px;padding:5px;font-size:25px;line-height:1;border-radius:10px}
+#reset{display:none!important}.toolbar .actions{display:flex!important;justify-content:center}
+.focus-mode header{display:flex;flex:0 0 auto;padding:6px 12px;margin:0;min-height:56px}
+.focus-mode header .brand,.focus-mode header .tag{display:none}
+body.settings-open{overflow:hidden}
+#settings[open]{display:block!important;position:fixed;z-index:100;top:72px;right:12px;width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;background:var(--panel);box-shadow:0 12px 50px #0002}
+#settings:not([open]){display:none!important}
+#settings summary{position:sticky;top:0;background:var(--panel);z-index:1;cursor:pointer}
+.stage.countdown-stage .overlay-caption{white-space:pre-line}
+.flow-positive #flowSelection{position:relative;isolation:isolate;overflow:hidden;margin:18px auto 12px;max-width:1100px;padding:40px clamp(18px,5vw,70px);min-height:240px;display:flex;flex-direction:column;justify-content:center;text-align:center;border:1px solid #cce4e1;border-radius:20px;background:#effaf8;color:#234a48}
+.flow-positive #flowSelection::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 10% 12%,#b8e3dd99,transparent 58%),radial-gradient(ellipse at 95% 95%,#a7dcd580,transparent 60%),linear-gradient(150deg,#f9fefc,#e3f4f1)}
+.flow-positive #flowSelection::after{content:"";position:absolute;inset:-50% -15%;z-index:-1;border:1px solid #fff9;border-radius:45%;transform:rotate(-16deg);box-shadow:0 35px 0 20px #ffffff38,0 100px 0 35px #ffffff28;pointer-events:none}
+.flow-positive #flowHeading{max-width:850px;margin:10px auto;font-size:clamp(23px,3vw,34px);text-wrap:balance}
+.flow-positive #flowDescription{margin:8px auto 0;max-width:750px}
+.first-parking #fullscreen{display:none!important}
+.intro-parking .toolbar{display:none}
+.top-actions{position:relative;z-index:201}
+#settings[open]{top:var(--settings-top,72px);max-height:calc(100dvh - var(--settings-top,72px) - 12px)}
+.positive-transition .toolbar{display:none}
+.positive-ready .toolbar{display:flex;justify-content:center}
+.positive-ready .toolbar>div:first-child{display:none}
+.positive-ready .toolbar .actions{width:100%}
+.positive-ready #start{width:min(360px,100%);flex:0 1 360px;min-height:56px;font-size:19px;padding:12px 24px}
+body.settings-open main{overflow:hidden}
+.parking-active #parkingStart{width:min(360px,100%);min-height:56px;font-size:19px}
+.dream-parking #fullscreen{display:none!important}
+.dream-parking main{height:auto!important;min-height:var(--host-height,100dvh);display:flex;flex-direction:column;overflow:visible}
+.dream-parking .stage{margin-inline:0;width:100%;height:auto!important;min-height:calc(var(--host-height,100dvh) - 110px);flex:1 0 auto;overflow:visible;border:0}
+.dream-parking .stage.parking-stage .overlay{height:auto;max-height:none;min-height:inherit;overflow:visible;justify-content:center;padding:clamp(20px,4vw,48px) clamp(16px,4vw,60px);gap:24px}
+.dream-parking #parkingInstruction{max-width:1100px;width:100%;height:auto;max-height:none;overflow:visible}
+.dream-parking #parkingInstructionText{height:auto;max-height:none;overflow:visible;font-size:clamp(21px,2.4vw,32px);line-height:1.45}
+.dream-parking .toolbar{display:none}
+.dream-speaking .toolbar{display:flex}
+.dream-speaking .stage.parking-stage .overlay-value{font-size:clamp(25px,3vw,40px);max-width:1000px;line-height:1.25}
+.dream-parking footer{display:none}
+#settings[open]{max-height:calc(var(--host-height,100dvh) - var(--settings-top,72px) - 12px)}
 </style>
 </head>
 <body class="flow-intro">
 <main>
-<header><div class="brand"><span>↔</span>Метроном ДПДГ</div><div class="tag">В ВАШЕМ РИТМЕ</div></header>
+<header><div class="brand"><span>↔</span>Метроном ДПДГ</div><div class="top-actions"><button id="fullscreen" type="button" aria-label="Развернуть на весь экран" title="Развернуть на весь экран" aria-pressed="false">⛶</button><button id="toggleSettings" type="button" aria-label="Настройки" title="Настройки" aria-controls="settings" aria-expanded="false">⚙</button></div></header>
 <section id="flowWelcome" class="flow-welcome"><h1>Проработка установок и страхов</h1><button id="beginFlow" type="button">Начать проработку</button></section>
 <section id="flowSelection"><p id="flowStepLabel" class="hint"></p><h1 id="flowHeading" class="flow-heading"></h1><p id="flowDescription"></p></section>
 
@@ -169,7 +206,7 @@ body.embedded:not(.focus-mode) .current-copy{height:clamp(100px,calc(var(--host-
 </section>
 <div class="toolbar">
 <div><div class="clock" id="timer" role="timer" aria-label="Осталось времени">00:45</div><div class="clock-label" id="clockLabel">на один повтор</div></div>
-<div class="actions"><button class="primary" id="start" disabled>Начать</button><button id="reset" disabled>Сбросить</button><button id="fullscreen" aria-pressed="false">На весь экран</button></div>
+<div class="actions"><button class="primary" id="start" disabled>Начать</button><button id="reset" disabled>Сбросить</button></div>
 </div>
 <details id="library" open>
 <summary>Установки для проработки <span id="selectionCount" class="hint"></span></summary>
@@ -180,7 +217,7 @@ body.embedded:not(.focus-mode) .current-copy{height:clamp(100px,calc(var(--host-
 <ol id="negativeList" aria-label="Негативные установки"></ol><p id="negativeEmpty" class="empty">Пока нет установок. Добавьте свои ниже.</p>
 <form id="negativeForm" class="add-form"><label for="negativeText">Добавить негативные установки</label><textarea rows="1" id="negativeText" placeholder="Одна установка в каждой строке" maxlength="10000" required></textarea><button type="submit" id="addNegative" aria-label="Добавить негативные установки">Добавить</button></form>
 </section>
-<section class="parking-block" aria-labelledby="parkingTitle"><h2 id="parkingTitle">↳ Парковка</h2><p class="hint">Закройте глаза и досчитайте до 20. После «Начать» — 5 секунд тишины, затем 20 тихих щелчков. После этого — приятные воспоминания и такой же обратный отсчёт.</p><label for="parkingText">Приятные воспоминания</label><textarea id="parkingText" rows="2" maxlength="2000" placeholder="Добавьте свой текст парковки"></textarea></section>
+<section class="parking-block" aria-labelledby="parkingTitle"><h2 id="parkingTitle">↳ Парковка</h2><p class="hint">Закройте глаза и вспомните приятные моменты. После «Далее» — 30 секунд спокойной музыки и мягкий женский голос «Открывайте глаза».</p><label for="parkingText">Приятные воспоминания</label><textarea id="parkingText" rows="2" maxlength="2000" placeholder="Добавьте свой текст парковки"></textarea></section>
 <section class="belief-group positive-group" aria-labelledby="positiveTitle">
 <div class="group-title"><div class="group-heading"><span class="group-icon" aria-hidden="true">+</span><h2 id="positiveTitle">Позитивные установки</h2><span id="positiveCount" class="group-count">0</span></div><small>После парковки</small></div>
 <ol id="positiveList" aria-label="Позитивные установки"></ol><p id="positiveEmpty" class="empty">Пока нет установок. Добавьте свои ниже.</p>
@@ -220,11 +257,11 @@ const limits={tempo:[10,240],duration:[1,3600],repeats:[1,100],restDuration:[0,3
 const sounds=['none','click','soft','wood','bell'];
 const styles=['ice','peach','lavender','night','graphite','current'];
 const stringSetting=id=>id==='sound'||id==='style';
-let options={...defaults},beliefs=[],state='idle',sequence=[],cursor=0,elapsed=0,started=0,frame=0,phaseOffset=0,lastEdge=0,audio=null;
+let options={...defaults},beliefs=[],state='idle',sequence=[],cursor=0,elapsed=0,started=0,frame=0,phaseOffset=0,lastEdge=0,lastCountdown=0,audio=null;
 let beliefStorageState='empty';
 const parkingKey='ritm-parking-v1';let parking={first:'',second:''};
-const parkingIntro='Закройте глаза и досчитайте до двадцати';
-const parkingMemory='Вспомните самую приятную ситуацию, которая происходила в вашей жизни, где вы были счастливы, где вам было хорошо. Можете вспомнить несколько таких ситуаций. Когда вспомните, закройте глаза и нажмите «Запустить обратный отсчёт». Проживайте эти ситуации с закрытыми глазами и почувствуйте максимально хорошие эмоции, которые вы проживали тогда.';
+const parkingIntro='Закройте глаза';
+const parkingMemory='Вспомните одну или несколько самых приятных ситуаций в вашей жизни — моменты, когда вы были счастливы и вам было хорошо. Постарайтесь вновь почувствовать те приятные эмоции. Когда будете готовы, нажмите «Далее» и побудьте с этими воспоминаниями под спокойную музыку.';
 const parkingDream='Загадайте свою самую большую мечту. Представьте, что она уже сбылась. Посидите и представьте в мелочах, что всё это уже сбылось и у вас всё хорошо. У вас всё хорошо со здоровьем и эмоциональным состоянием. Вы в безопасности. У вас есть всё, что вам нужно. Рядом с вами ваши близкие люди — те, кого вы хотите видеть. Вы находитесь там, где хотите быть. Вы счастливы. Почувствуйте запахи, которые вас окружают. Увидьте яркие краски вокруг. Услышьте звуки, которые вас окружают. Вы находитесь в состоянии счастья.';
 const parkingGround='Плавно откройте глаза. Вернитесь в настоящий момент. Найдите и назовите вслух пять разных предметов, которые вы видите. Затем назовите вслух пять цветов предметов, которые вы видите. Назовите пять звуков, которые вы слышите. Посмотрите наверх. Посмотрите налево. Посмотрите направо. Посмотрите вниз. Посмотрите вверх.';
 try{const saved=JSON.parse(localStorage.getItem(parkingKey)||'{}');for(const key of ['first','second'])if(typeof saved[key]==='string')parking[key]=saved[key].slice(0,2000);}catch{}
@@ -289,6 +326,7 @@ function renderBeliefs(){
    label.append(check,order,text);
    const remove=document.createElement('button');remove.type='button';remove.className='delete-belief';remove.textContent='×';remove.setAttribute('aria-label','Удалить установку: '+item.text);remove.disabled=active();
    remove.addEventListener('click',()=>{if(active())return;beliefs=beliefs.filter(entry=>entry.id!==item.id);saveBeliefs('Установка удалена.');renderBeliefs();});
+   row.addEventListener('click',event=>{if(event.target===row&&!active())check.click();});
    row.append(label,remove);list.append(row);
   });$(group+'Empty').hidden=rows.length>0;
  }
@@ -328,7 +366,7 @@ function buildSequence(){
  const selected=selectedItems(),jobs=[];
  for(const group of ['negative','positive']){const items=selected.filter(item=>item.group===group);items.forEach((item,index)=>{for(let repeat=1;repeat<=options.repeats;repeat++)jobs.push({...item,number:index+1,total:items.length,repeat,repeats:options.repeats});});}
  const result=[];jobs.forEach((job,index)=>{
-        if(index>0){if(jobs[index-1].group!==job.group)result.push({kind:'parking',step:'intro',job,duration:0},{kind:'parkingCount',step:'intro',job,duration:25000},{kind:'eyesCue',job,duration:1e12},{kind:'parking',step:'memory',job,duration:0},{kind:'parkingCount',step:'memory',job,duration:25000},{kind:'eyesCue',job,duration:1e12},{kind:'ready',job,duration:0});else if(options.restDuration>0)result.push({kind:'rest',job,duration:options.restDuration*1000});}
+        if(index>0){if(jobs[index-1].group!==job.group)result.push({kind:'parking',step:'intro',job,duration:0},{kind:'parkingMusic',job,duration:30000},{kind:'eyesCue',job,duration:1e12},{kind:'positiveIntro',job,duration:0},{kind:'ready',job,duration:0});else if(options.restDuration>0)result.push({kind:'rest',job,duration:options.restDuration*1000});}
   result.push({kind:'countdown',job,duration:5000},{kind:'work',job,duration:options.duration*1000});
  });if(selected.some(item=>item.group==='positive')){const job=jobs[jobs.length-1];result.push({kind:'parking2',job,duration:0},{kind:'meditation',job,duration:1e12},{kind:'dwelling',job,duration:0},...groundingTasks.map((text,task)=>({kind:'grounding',task,text,job,duration:0})));}return result;
 }
@@ -337,65 +375,67 @@ function motion(ms){
  dot.style.width=dot.style.height=size+'px';dot.style.left=((1-Math.cos(position*Math.PI))/2*Math.max(0,stage.clientWidth-size))+'px';return Math.floor(position);
 }
 function currentMs(){return current()?Math.min(current().duration,elapsed+(state==='running'?performance.now()-started:0)):0;}
+function beliefInstruction(job){return 'Непрерывно повторяйте '+(job?.group==='positive'?'позитивную':'негативную')+' установку про себя или вслух и следите взглядом за точкой, двигая глазами влево и вправо до конца отсчёта.';}
 function paint(ms){
  const part=current();if(!part)return;const remaining=Math.max(0,part.duration-ms),work=part.kind==='work';
- $('stage').classList.remove('done-stage');$('stage').classList.toggle('parking-stage',['parking','parkingCount','parking2','meditation','eyesCue','grounding','dwelling'].includes(part.kind));$('stage').classList.toggle('rest-stage',part.kind==='rest');$('stage').classList.toggle('countdown-stage',part.kind==='countdown');
- $('overlayValue').hidden=['parking','parking2','ready','grounding','dwelling'].includes(part.kind);
+ $('stage').classList.remove('done-stage');$('stage').classList.toggle('parking-stage',['parking','parkingMusic','parking2','meditation','eyesCue','grounding','dwelling','positiveIntro'].includes(part.kind));$('stage').classList.toggle('rest-stage',part.kind==='rest');$('stage').classList.toggle('countdown-stage',part.kind==='countdown');
+ $('overlayValue').hidden=['parking','parking2','ready','grounding','dwelling','positiveIntro'].includes(part.kind);
  if(part.kind==='grounding'||part.kind==='dwelling'){$('dot').hidden=true;$('overlay').hidden=false;$('timer').textContent='—';$('clockLabel').textContent=part.kind==='grounding'?'задание '+(part.task+1)+' из 4':'музыка продолжается';return 0;}
  if(part.kind==='ready'){$('dot').hidden=false;$('overlay').hidden=true;$('timer').textContent=time(options.duration*1000);$('clockLabel').textContent='ожидание продолжения';motion(0);return 0;}
- if(part.kind==='parking'||part.kind==='parking2'){$('dot').hidden=true;$('overlay').hidden=false;$('timer').textContent='—';$('clockLabel').textContent='подготовка';return 0;}
+ if(['parking','parking2','positiveIntro'].includes(part.kind)){$('dot').hidden=true;$('overlay').hidden=false;$('timer').textContent='—';$('clockLabel').textContent='подготовка';return 0;}
  if(part.kind==='eyesCue'){$('dot').hidden=true;$('overlay').hidden=false;$('overlayValue').textContent='Открывайте глаза';$('timer').textContent='—';$('clockLabel').textContent='откройте глаза';return 0;}
- if(part.kind==='parkingCount'){
-  $('dot').hidden=true;$('overlay').hidden=false;const seconds=ms<5000?'':String(Math.max(0,20-Math.floor((ms-5000)/1000)));$('overlayValue').textContent=seconds;$('overlayCaption').textContent=ms<5000?'Закройте глаза':'Обратный отсчёт';$('timer').textContent=ms<5000?'—':time(25000-ms);$('clockLabel').textContent=ms<5000?'подготовка':'осталось в парковке';$('progress').style.width='0%';return 0;
+ if(part.kind==='parkingMusic'){
+  $('dot').hidden=true;$('overlay').hidden=false;$('overlayValue').textContent='Побудьте в приятных воспоминаниях';$('overlayCaption').textContent='';$('timer').textContent='—';$('clockLabel').textContent='спокойная музыка';$('progress').style.width='0%';if(musicLoaded)musicPlayer.volume=Math.min(1,options.musicVolume/50*.35)*Math.max(0,Math.min(1,ms/1500,(part.duration-ms)/1500));return 0;
  }
- if(part.kind==='meditation'){$('dot').hidden=true;$('overlay').hidden=false;const left=Number.isFinite(recordedPlayer.duration)?Math.max(0,recordedPlayer.duration-recordedPlayer.currentTime):null;$('overlayValue').textContent=left===null?'Загрузка…':'Слушайте';$('timer').textContent=left===null?'—':time(left*1000);$('clockLabel').textContent='осталось в записи';$('progress').style.width=recordedPlayer.duration?Math.min(100,recordedPlayer.currentTime/recordedPlayer.duration*100)+'%':'0%';return 0;}
+ if(part.kind==='meditation'){$('dot').hidden=true;$('overlay').hidden=false;const left=Number.isFinite(recordedPlayer.duration)?Math.max(0,recordedPlayer.duration-recordedPlayer.currentTime):null;$('overlayValue').textContent=left===null?'Загрузка…':'Закройте глаза и прослушайте медитацию';$('timer').textContent=left===null?'—':time(left*1000);$('clockLabel').textContent='осталось в записи';$('progress').style.width=recordedPlayer.duration?Math.min(100,recordedPlayer.currentTime/recordedPlayer.duration*100)+'%':'0%';return 0;}
  const parked=part.kind==='parking'||part.kind==='parking2';$('dot').hidden=!work;$('overlay').hidden=work;$('timer').textContent=parked?'—':time(remaining);
  $('progress').style.width=part.duration?Math.min(100,ms/part.duration*100)+'%':'0%';
  $('clockLabel').textContent=work?'осталось в повторе':part.kind==='countdown'?'до начала повтора':part.kind==='rest'?'осталось в перерыве':'ожидание продолжения';
  if(work)return motion(ms);
  $('overlayValue').textContent=parked?(part.kind==='parking2'?'Парковка 2':'Парковка'):String(Math.ceil(remaining/1000));
- $('overlayCaption').textContent=parked?'Прочитайте задание ниже и нажмите кнопку запуска':part.kind==='countdown'?(part.job.repeat>1?'Повторяем ту же установку ещё раз':part.job.number>1||part.job.group==='positive'&&sequence.some(x=>x.job?.group==='negative')?'Переходим к следующей установке':'Приготовьтесь к первой установке'):'Перерыв · следующий повтор начнётся автоматически';
+ $('overlayCaption').textContent=parked?'Прочитайте задание ниже и нажмите кнопку запуска':part.kind==='countdown'?(part.job.repeat>1?'Повторяем ту же установку ещё раз\n'+beliefInstruction(part.job):part.job.number>1||part.job.group==='positive'&&sequence.some(x=>x.job?.group==='negative')?'Переходим к следующей установке\n'+beliefInstruction(part.job):beliefInstruction(part.job)):'Перерыв · следующий повтор начнётся автоматически';
  return 0;
 }
 function updateState(message){
  const part=current();$('start').textContent=['grounding','dwelling'].includes(part?.kind)&&state==='parking'?'Далее':state==='running'?'Пауза':state==='paused'||state==='parking'&&part?.kind==='ready'?'Продолжить':state==='parking'?(part?.step==='memory'?'Запустить':'Начать'):state==='done'?'Начать снова':'Начать';
  $('start').disabled=!active()&&selectedItems().length===0;$('reset').disabled=state==='idle';
- $('status').textContent=message||(state==='idle'?'Готово к запуску':state==='done'?'Все выбранные установки завершены':state==='parking'?(part.kind==='parking2'?'Парковка 2 · завершение':'Парковка · запуск по кнопке'):state==='paused'?'Пауза':part.kind==='meditation'?'Парковка 2':part.kind==='parkingCount'?'Парковка':part.kind==='countdown'?'Подготовка к повтору':part.kind==='rest'?'Перерыв':'Проработка · повтор '+part.job.repeat+' из '+part.job.repeats);
+ $('status').textContent=message||(state==='idle'?'Готово к запуску':state==='done'?'Все выбранные установки завершены':state==='parking'?(part.kind==='parking2'?'Парковка 2 · завершение':'Парковка · запуск по кнопке'):state==='paused'?'Пауза':part.kind==='meditation'?'Парковка 2':part.kind==='parkingMusic'?'Парковка':part.kind==='countdown'?'Подготовка к повтору':part.kind==='rest'?'Перерыв':'Проработка · повтор '+part.job.repeat+' из '+part.job.repeats);
  lockControls();
  document.body.classList.toggle('session-active',active());
- $('workInstruction').hidden=!part||!['countdown','work','ready'].includes(part.kind)||state==='done';$('workInstruction').textContent=part?.kind==='ready'?'Когда будете готовы, нажмите кнопку «Продолжить»':'Непрерывно повторяйте установку про себя или вслух и следите взглядом за точкой до конца отсчёта.';
- const inParking=part&&['parking','parkingCount','parking2','meditation','eyesCue','grounding','dwelling'].includes(part.kind)&&state!=='done';document.body.classList.toggle('parking-active',!!inParking);document.body.classList.toggle('intro-parking',part?.kind==='parking'&&part.step==='intro'&&state!=='done');
- $('parkingInstruction').hidden=!inParking||!['parking','parking2','grounding','dwelling'].includes(part.kind);
+ $('workInstruction').hidden=part?.kind!=='ready'||state==='done';$('workInstruction').textContent=part?.kind==='ready'?'Когда будете готовы, нажмите кнопку «Продолжить»':'';
+ const inParking=part&&['parking','parkingMusic','parking2','meditation','eyesCue','grounding','dwelling','positiveIntro'].includes(part.kind)&&state!=='done';document.body.classList.toggle('parking-active',!!inParking);document.body.classList.toggle('dream-parking',!!part&&['parking2','meditation','dwelling','grounding'].includes(part.kind)&&state!=='done');document.body.classList.toggle('dream-speaking',part?.kind==='meditation'&&state!=='done');document.body.classList.toggle('positive-transition',part?.kind==='positiveIntro'&&state!=='done');document.body.classList.toggle('positive-ready',part?.kind==='ready'&&state!=='done');document.body.classList.toggle('first-parking',!!part&&['parking','parkingMusic','eyesCue','positiveIntro','ready'].includes(part.kind)&&state!=='done');document.body.classList.toggle('intro-parking',part?.kind==='parking'&&part.step==='intro'&&state!=='done');
+ $('parkingInstruction').hidden=!inParking||!['parking','parking2','meditation','grounding','dwelling','positiveIntro'].includes(part.kind);
  $('repeatPrompt').hidden=part?.kind!=='grounding'||state==='done';
- if(inParking){$('parkingInstructionTitle').textContent=part.step==='intro'?parkingIntro:'';$('parkingInstructionText').textContent=part.kind==='dwelling'?'Побудьте в этом приятном состоянии столько, сколько захотите. Музыка продолжает играть. Когда будете готовы, нажмите «Далее».':part.kind==='grounding'?part.text:part.kind==='parking2'||part.kind==='meditation'?(parking.second||parkingDream):(parking.first||parkingMemory);$('parkingStart').hidden=state!=='parking';$('parkingStart').textContent=['grounding','dwelling'].includes(part.kind)?'Далее':part.step==='memory'?'Запустить обратный отсчёт':'Начать';}
+ if(inParking){$('parkingInstructionTitle').textContent=part.step==='intro'?parkingIntro:'';$('parkingInstructionText').textContent=part.kind==='positiveIntro'?'Теперь поработаем с новыми, суперпозитивными установками, которые вы выбрали на замену негативным. Нажмите «Далее», когда будете готовы.':part.kind==='dwelling'?'Побудьте в этом приятном состоянии столько, сколько захотите. Музыка продолжает играть. Когда будете готовы, нажмите «Далее».':part.kind==='grounding'?part.text:part.kind==='parking2'||part.kind==='meditation'?(parking.second||parkingDream):(parking.first||parkingMemory);$('parkingStart').hidden=state!=='parking';$('parkingStart').textContent=['parking','parking2','grounding','dwelling','positiveIntro'].includes(part.kind)?'Далее':'Начать';}
 }
 function enterStage(now){
- elapsed=0;started=now;phaseOffset=0;lastEdge=0;
+ elapsed=0;started=now;phaseOffset=0;lastEdge=0;lastCountdown=0;
  if(cursor>=sequence.length){finish();return;}
  $('start').classList.remove('ready-pulse');
  if(current().kind==='ready'){state='parking';showBelief(current().job);$('currentMeta').textContent='Позитивные установки · продолжите, когда будете готовы';$('start').classList.add('ready-pulse');}
  else if(['grounding','dwelling'].includes(current().kind)){state='parking';$('selectedBelief').textContent='';}
- else if(['parking','parking2'].includes(current().kind)){state='parking';$('currentMeta').textContent='';$('selectedBelief').textContent='';fitText();}
+ else if(['parking','parking2','positiveIntro'].includes(current().kind)){state='parking';$('currentMeta').textContent='';$('selectedBelief').textContent='';fitText();}
  else showBelief(current().job);
- paint(0);updateState();if(current().kind==='work')playSound(0);if(current().kind==='meditation')startMeditation();if(current().kind==='eyesCue')startRecorded('eyes');if(current().kind==='grounding'){startRecorded('task'+current().task);playMusic();}
+ paint(0);updateState();if(current().kind==='work')playSound(0);if(current().kind==='parkingMusic'){playMusic();musicPlayer.volume=0;}if(current().kind==='meditation')startMeditation();if(current().kind==='eyesCue')startRecorded('eyes');if(current().kind==='grounding'){startRecorded('task'+current().task);playMusic();}
 }
 function tick(now){
  if(state!=='running')return;const ms=Math.min(current().duration,elapsed+now-started),edge=paint(ms);
+ if(current().kind==='countdown'){const second=Math.ceil((current().duration-ms)/1000);if(second>=1&&second<=3&&second!==lastCountdown){playCountdownCue(second);lastCountdown=second;}}
  if(current().kind==='work'&&edge>lastEdge){playSound(edge);lastEdge=edge;}
- if(current().kind==='parkingCount'&&ms>=5000){const second=Math.min(20,Math.floor((ms-5000)/1000)+1);if(second>lastEdge){playParkingTick();lastEdge=second;}}
+
  if(['meditation','eyesCue'].includes(current().kind)){if(state==='running')frame=requestAnimationFrame(tick);return;}
  if(ms>=current().duration){cursor++;enterStage(now);}
  if(state==='running')frame=requestAnimationFrame(tick);
 }
-function pause(message){if(state!=='running')return;elapsed=currentMs();cancelAnimationFrame(frame);state='paused';if(['meditation','eyesCue'].includes(current()?.kind)){recordedPlayer.pause();musicPlayer.pause();}paint(elapsed);updateState(message);}
+function pause(message){if(state!=='running')return;elapsed=currentMs();cancelAnimationFrame(frame);state='paused';if(['meditation','eyesCue','parkingMusic'].includes(current()?.kind)){recordedPlayer.pause();musicPlayer.pause();}paint(elapsed);updateState(message);}
 function toggle(){
  if(flowStep!=='work')return;
  if(state==='running'){pause();return;}
- if(state==='paused'){enableAudio(true);state='running';started=performance.now();if(['meditation','eyesCue'].includes(current()?.kind)){const withMusic=current().kind==='meditation';resumeRecorded();if(withMusic)playMusic();}updateState();frame=requestAnimationFrame(tick);return;}
+ if(state==='paused'){enableAudio(true);state='running';started=performance.now();if(current()?.kind==='parkingMusic')playMusic();else if(['meditation','eyesCue'].includes(current()?.kind)){const withMusic=current().kind==='meditation';resumeRecorded();if(withMusic)playMusic();}updateState();frame=requestAnimationFrame(tick);return;}
  if(state==='parking'){stopMeditation(['grounding','dwelling'].includes(current()?.kind));enableAudio(true);state='running';cursor++;enterStage(performance.now());frame=requestAnimationFrame(tick);return;}
  for(const id of Object.keys(defaults)){const value=stringSetting(id)?$(id).value:Number($(id).value);if($(id).value===''||!validValue(id,value)){$('settings').open=true;$(id).focus();$('error').textContent='Проверьте значение настройки: '+$(id).labels[0].textContent;return;}options[id]=value;}
  stopMeditation();sequence=buildSequence();if(!sequence.length){$('library').open=true;$('error').textContent='Отметьте галочками установки для проработки.';return;}
- store(settingsKey,options);$('error').textContent='';enableAudio();state='running';cursor=0;$('library').open=false;$('settings').open=false;enterStage(performance.now());frame=requestAnimationFrame(tick);
+ store(settingsKey,options);$('error').textContent='';enableAudio(true);state='running';cursor=0;$('library').open=false;$('settings').open=false;enterStage(performance.now());frame=requestAnimationFrame(tick);
 }
 function finish(){
  stopMeditation(true);fadeMusic();$('parkingInstruction').hidden=true;
@@ -429,6 +469,14 @@ function playSound(edge){
  oscillator.connect(gain);let panner=null;if(audio.createStereoPanner){panner=audio.createStereoPanner();panner.pan.value=edge%2===0?-1:1;gain.connect(panner);panner.connect(audio.destination);}else gain.connect(audio.destination);
  oscillator.start(now);oscillator.stop(now+duration+.01);oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();if(panner)panner.disconnect();};
 }
+function playCountdownCue(second){
+ if(!audio||audio.state!=='running'||options.volume===0)return;
+ const now=audio.currentTime,duration=second===1?.26:.075,oscillator=audio.createOscillator(),gain=audio.createGain();
+ oscillator.type='sine';oscillator.frequency.value=second===1?990:660;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(Math.max(.0001,options.volume/50*.10),now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);oscillator.connect(gain);gain.connect(audio.destination);oscillator.start(now);oscillator.stop(now+duration+.01);oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};
+}
+$('toggleSettings').addEventListener('click',()=>{document.documentElement.style.setProperty('--settings-top',Math.max(72,$('toggleSettings').getBoundingClientRect().bottom+10)+'px');$('settings').open=!$('settings').open;});
+$('settings').addEventListener('toggle',()=>{$('toggleSettings').setAttribute('aria-expanded',String($('settings').open));document.body.classList.toggle('settings-open',$('settings').open);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('settings').open){$('settings').open=false;$('toggleSettings').focus();}});
 function playParkingTick(){
  if(!audio||audio.state!=='running'||options.volume===0)return;
  const oscillator=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
@@ -443,7 +491,7 @@ function setMusicVolume(){musicPlayer.volume=Math.min(1,options.musicVolume/50*.
 function playMusic(){musicGeneration++;cancelAnimationFrame(musicFadeFrame);clearTimeout(musicFadeTimer);if(!musicLoaded){musicPlayer.src=recordings.music;musicLoaded=true;}setMusicVolume();musicPlayer.play().catch(()=>{$('error').textContent='Фоновая музыка не воспроизводится. Поставьте на паузу и продолжите, чтобы повторить запуск.';});}
 function fadeMusic(){const token=++musicGeneration,at=performance.now(),volume=musicPlayer.volume;function fade(now){if(token!==musicGeneration)return;const ratio=Math.min(1,(now-at)/10000);musicPlayer.volume=volume*(1-ratio);if(ratio<1)musicFadeFrame=requestAnimationFrame(fade);else stopMusic();}musicFadeFrame=requestAnimationFrame(fade);musicFadeTimer=setTimeout(()=>{if(token===musicGeneration)stopMusic();},10000);}
 function stopMeditation(keepMusic=false){recordingGeneration++;recordedPlayer.onended=null;recordedPlayer.onerror=null;recordedPlayer.pause();try{recordedPlayer.currentTime=0;}catch{}recordingKind='';recordingFailed=false;recordingEndedWhilePaused=false;if(!keepMusic)stopMusic();}
-function recordingError(){recordingFailed=true;pause('Не удалось воспроизвести запись');$('error').textContent=current()?.kind==='grounding'?'Не удалось воспроизвести задание. Нажмите «Повторить задание».':'Не удалось воспроизвести аудиозапись. Нажмите «Продолжить», чтобы повторить, или «Сбросить».';}
+function recordingError(){recordingFailed=true;pause('Не удалось воспроизвести запись');$('error').textContent=current()?.kind==='grounding'?'Не удалось воспроизвести задание. Нажмите «Повторить задание».':'Не удалось воспроизвести аудиозапись. Нажмите «Продолжить», чтобы повторить.';}
 function advanceAfterRecording(){if(!active())return;cursor++;enterStage(performance.now());}
 function startRecorded(kind){
  stopMeditation(kind.startsWith('task')||kind==='meditation');$('error').textContent='';recordingKind=kind;const token=recordingGeneration;
@@ -462,7 +510,7 @@ $('parkingStart').addEventListener('click',toggle);
 $('repeatPrompt').addEventListener('click',()=>{if(current()?.kind==='grounding')startRecorded('task'+current().task);});
 $('previewSound').addEventListener('click',()=>{enableAudio();if(audio)audio.resume().then(()=>playSound(0)).catch(()=>{});});
 $('start').addEventListener('click',toggle);$('reset').addEventListener('click',reset);
-function setFocus(on){document.body.classList.toggle('focus-mode',on);$('fullscreen').textContent=on?'Выйти из экрана':'На весь экран';$('fullscreen').setAttribute('aria-pressed',String(on));requestAnimationFrame(()=>{fitText();if(current()&&current().kind==='work')motion(currentMs());else motion(0);});}
+function setFocus(on){document.body.classList.toggle('focus-mode',on);$('fullscreen').textContent=on?'⛶':'⛶';$('fullscreen').setAttribute('aria-label',on?'Выйти из полного экрана':'Развернуть на весь экран');$('fullscreen').title=on?'Выйти из полного экрана':'Развернуть на весь экран';$('fullscreen').setAttribute('aria-pressed',String(on));requestAnimationFrame(()=>{fitText();if(current()&&current().kind==='work')motion(currentMs());else motion(0);});}
 $('fullscreen').addEventListener('click',async()=>{const on=!document.body.classList.contains('focus-mode');setFocus(on);try{if(on)await document.documentElement.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen();}catch{/* Focus layout is available even if the browser does not support fullscreen. */}});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)setFocus(false);});
 document.addEventListener('keydown',event=>{if(event.code==='Escape'){pause();setFocus(false);}if(event.code==='Space'&&!['INPUT','TEXTAREA','SELECT','BUTTON','SUMMARY'].includes(event.target.tagName)){event.preventDefault();if(!event.repeat)toggle();}});
@@ -485,7 +533,7 @@ function setFlow(step){
  if(!['intro','negative','positive','work'].includes(step))return;
  flowStep=step;for(const value of ['intro','negative','positive','work'])document.body.classList.toggle('flow-'+value,step===value);
  $('flowStepLabel').textContent=step==='negative'?'Шаг 1 · Что хотите изменить':step==='positive'?'Шаг 2 · Чем хотите заменить':'';
- $('flowHeading').textContent=step==='negative'?'Выберите установки и страхи, которые хотите проработать и заменить.':'Выберите позитивные установки, на которые вам хотелось бы заменить предыдущие негативные.';
+ $('flowHeading').textContent=step==='negative'?'Выберите установки и страхи, которые хотите проработать и заменить.':'Выберите позитивные установки, которыми вы хотите заменить предыдущие негативные установки.';
  $('flowDescription').textContent=step==='negative'?'Отметьте нужные установки. Приложение проведёт вас по шагам и поможет проработать негативные установки и страхи.':'Нажмите на установки, которые хотите взять в работу вместо негативных.';
  $('library').open=step==='negative'||step==='positive';if(step==='work')$('settings').open=false;
  $('flowNext').disabled=step==='positive'&&selectedItems().length===0;
