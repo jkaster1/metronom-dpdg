@@ -23,4 +23,17 @@ class StoreTest(unittest.TestCase):
    root=Path(folder);ops=[{'opid':'a','kind':'add','item':{'id':'a','text':'Позитивная','group':'positive','selected':True}},{'opid':'s','kind':'select','id':'a','selected':False},{'opid':'p','kind':'parking','key':'first','text':'Первая'},{'opid':'p2','kind':'parking','key':'second','text':'Вторая'}]
    result=store.apply({'action':'mutate','revision':0,'operations':ops},root)
    self.assertFalse(result['items'][0]['selected']);self.assertEqual(result['parking'],{'first':'Первая','second':'Вторая'})
+ def test_edit_preserves_identity_group_selection_and_position(self):
+  with tempfile.TemporaryDirectory() as folder:
+   root=Path(folder)
+   original={'id':'one','text':'Изначальный текст','group':'positive','selected':True}
+   other={'id':'two','text':'Другой текст','group':'positive','selected':False}
+   state=store.apply({'action':'mutate','revision':0,'operations':[
+    {'opid':'add1','kind':'add','item':original},{'opid':'add2','kind':'add','item':other}]},root)
+   state=store.apply({'action':'mutate','revision':state['revision'],'operations':[
+    {'opid':'edit1','kind':'edit','id':'one','text':'Исправленный текст'}]},root)
+   self.assertEqual(state['items'],[{**original,'text':'Исправленный текст'},other])
+   duplicate=store.apply({'action':'mutate','revision':state['revision'],'operations':[
+    {'opid':'edit2','kind':'edit','id':'one','text':other['text']}]},root)
+   self.assertEqual(duplicate['items'],state['items'])
 if __name__=='__main__':unittest.main()

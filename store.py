@@ -55,6 +55,15 @@ def apply(request, directory):
                     raise ValueError('item')
                 if not any(x['id']==item['id'] or (x['text']==text.strip() and x['group']==group) for x in state['items']):
                     state['items'].append({'id':item['id'],'text':text.strip(),'group':group,'selected':selected})
+            elif kind=='edit':
+                target=identifier(op.get('id'))
+                text=op.get('text')
+                if not isinstance(text,str) or not 1<=len(text.strip())<=500:
+                    raise ValueError('text')
+                text=text.strip()
+                item=next((x for x in state['items'] if x['id']==target),None)
+                if item and not any(x['id']!=target and x['group']==item['group'] and x['text']==text for x in state['items']):
+                    item['text']=text
             elif kind in ('delete','select'):
                 target=identifier(op.get('id'))
                 if kind=='delete':
