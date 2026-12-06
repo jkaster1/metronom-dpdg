@@ -531,6 +531,17 @@ html[data-style="turquoise"] .flow-positive #flowSelection #flowDescription { ma
 }
 
 .stage.rest-stage #overlayCaption { white-space:pre-line; }
+.stage.rest-stage #overlayCaption .rest-next { font-size:.82em; }
+::view-transition-old(root),::view-transition-new(root) {
+ animation-duration:.85s;
+ animation-timing-function:ease-in-out;
+}
+@media (prefers-reduced-motion:no-preference) {
+ .soft-arrival main,.soft-arrival #memoryBackdrop,.soft-arrival #positiveBackdrop {
+  animation:parking-arrive .85s ease-out both;
+ }
+}
+@keyframes parking-arrive { from { opacity:0; } to { opacity:1; } }
 .motion-layout .stage.rest-stage .overlay { padding-block:14px; }
 body.positive-transition { isolation:isolate; }
 .positive-transition #positiveBackdrop { visibility:visible; }
@@ -616,7 +627,7 @@ html[data-style="turquoise"] .flow-negative #flowDescription { margin:8px auto 0
   font-size:clamp(30px,5vw,54px);line-height:1;text-shadow:0 1px 5px white;
 }
 .flow-positive .selection-layout #library { margin:0;max-width:none;min-width:0; }
-#library .belief-row { grid-template-columns:minmax(0,1fr) auto auto; }
+#library .belief-row { position:relative;grid-template-columns:minmax(0,1fr) auto auto; }
 #library .edit-belief {
   display:grid;place-items:center;width:34px;height:34px;min-height:34px;
   padding:0;font-size:20px;background:transparent;border-color:transparent;border-radius:6px;
@@ -871,7 +882,7 @@ const groundingTasks=[
  'Назовите пять звуков, которые вы слышите. Когда назовёте, нажмите «Далее».',
  'Посмотрите наверх. Посмотрите налево. Посмотрите направо. Посмотрите вниз. Посмотрите вверх. Когда закончите, нажмите «Далее».'
 ];
-const active=()=>state==='running'||state==='paused'||state==='parking';
+const active=()=>['running','paused','parking','handoff'].includes(state);
 const current=()=>sequence[cursor];
 function validValue(id,value){return id==='style'?styles.includes(value):id==='sound'?sounds.includes(value):Number.isInteger(value)&&value>=limits[id][0]&&value<=limits[id][1];}
 function validText(text){return typeof text==='string'&&text.trim().length>0&&text.trim().length<=500;}
@@ -998,9 +1009,11 @@ function reorderBeliefRows(list,activeCheck){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  for(const row of ordered){
   const shift=oldTop.get(row)-row.getBoundingClientRect().top;
-  if(shift)rowMotion.set(row,row.animate(
-   [{translate:'0 '+shift+'px'},{translate:'0 0'}],
-   {duration:640,easing:'cubic-bezier(.27,.58,.23,1)'}
+  if(!shift)continue;
+  const layer=row.contains(activeCheck)&&activeCheck.checked?'3':shift>0?'2':'1';
+  rowMotion.set(row,row.animate(
+   [{translate:'0 '+shift+'px',zIndex:layer},{translate:'0 0',zIndex:layer}],
+   {duration:940,easing:'cubic-bezier(.25,.55,.24,1)'}
   ));
  }
 }
@@ -1072,11 +1085,22 @@ function paint(ms){
  $('clockLabel').textContent=work?'осталось в повторе':part.kind==='countdown'?'до начала повтора':part.kind==='rest'?'осталось в перерыве':'ожидание продолжения';
  if(work)return motion(ms);
  $('overlayValue').textContent=parked?(part.kind==='parking2'?'Парковка 2':'Парковка'):String(Math.ceil(remaining/1000));
- $('overlayCaption').textContent=part.kind==='countdown'?'Приготовьтесь':'Перерыв\n'+(part.changesBelief?'Следующая проработка новой установки начнётся автоматически':'Следующий повтор начнётся автоматически');
+ const caption=$('overlayCaption');
+ if(part.kind==='countdown'){
+  if(caption.textContent!=='Приготовьтесь')caption.textContent='Приготовьтесь';
+ }else{
+  const next=part.changesBelief?'Следующая проработка новой установки начнётся автоматически':'Следующий повтор начнётся автоматически';
+  if(!caption.lastElementChild?.classList.contains('rest-next')||caption.textContent!=='Перерыв\n'+next){
+   const detail=document.createElement('span');
+   detail.className='rest-next';
+   detail.textContent=next;
+   caption.replaceChildren('Перерыв\n',detail);
+  }
+ }
  return 0;
 }
 function updateState(message){
- const part=current();$('start').textContent=['grounding','dwelling'].includes(part?.kind)&&state==='parking'?'Далее':state==='running'?'Пауза':state==='paused'||state==='parking'&&part?.kind==='ready'?'Продолжить':state==='parking'?(part?.step==='memory'?'Запустить':'Начать'):state==='done'?'Начать снова':'Начать';
+ const part=current();$('start').textContent=state==='handoff'||['grounding','dwelling'].includes(part?.kind)&&state==='parking'?'Далее':state==='running'?'Пауза':state==='paused'||state==='parking'&&part?.kind==='ready'?'Продолжить':state==='parking'?(part?.step==='memory'?'Запустить':'Начать'):state==='done'?'Начать снова':'Начать';
  $('start').disabled=!active()&&selectedItems().length===0;$('reset').disabled=state==='idle';
  $('status').textContent=message||(state==='idle'?'Готово к запуску':state==='done'?'Все выбранные установки завершены':state==='parking'?(part.kind==='parking2'?'Парковка 2 · завершение':'Парковка · запуск по кнопке'):state==='paused'?'Пауза':part.kind==='meditation'?'Парковка 2':part.kind==='parkingMusic'?'Парковка':part.kind==='countdown'?'Подготовка к повтору':part.kind==='rest'?'Перерыв':'Проработка · повтор '+part.job.repeat+' из '+part.job.repeats);
  lockControls();
@@ -1137,12 +1161,22 @@ function tick(now){
  if(current().kind==='work'&&edge>lastEdge){playSound(edge);lastEdge=edge;}
 
  if(['meditation','eyesCue'].includes(current().kind)){if(state==='running')frame=requestAnimationFrame(tick);return;}
- if(ms>=current().duration){rememberMusicTime();cursor++;enterStage(now);}
+ if(ms>=current().duration){
+  if(current().kind==='work'&&sequence[cursor+1]?.kind==='parking'){
+   elapsed=ms;state='handoff';updateState();return;
+  }
+  rememberMusicTime();cursor++;enterStage(now);
+ }
  if(state==='running')frame=requestAnimationFrame(tick);
 }
 function pause(message){if(state!=='running')return;elapsed=currentMs();cancelAnimationFrame(frame);state='paused';if(['meditation','eyesCue','parkingMusic'].includes(current()?.kind)){recordedPlayer.pause();musicPlayer.pause();}paint(elapsed);updateState(message);}
 function toggle(){
- if(flowStep!=='work')return;
+ if(flowStep!=='work'||screenTransition)return;
+ if(state==='handoff'){
+  enableAudio(true);
+  advanceSoftly();
+  return;
+ }
  if(state==='running'){pause();return;}
  if(state==='paused'){enableAudio(true);state='running';started=performance.now();if(current()?.kind==='parkingMusic')playMusic();else if(['meditation','eyesCue'].includes(current()?.kind)){const withMusic=['meditation','eyesCue'].includes(current().kind);resumeRecorded();if(withMusic)playMusic();}updateState();frame=requestAnimationFrame(tick);return;}
  if(state==='parking'){stopMeditation(['grounding','dwelling','positiveIntro','parking2'].includes(current()?.kind));enableAudio(true);state='running';cursor++;enterStage(performance.now());frame=requestAnimationFrame(tick);return;}
@@ -1227,7 +1261,51 @@ function playMusic(fadeIn=0){
 function fadeMusic(){const token=++musicGeneration,at=performance.now(),volume=musicPlayer.volume;function fade(now){if(token!==musicGeneration)return;const ratio=Math.min(1,(now-at)/10000);musicPlayer.volume=volume*(1-ratio);if(ratio<1)musicFadeFrame=requestAnimationFrame(fade);else stopMusic();}musicFadeFrame=requestAnimationFrame(fade);musicFadeTimer=setTimeout(()=>{if(token===musicGeneration)stopMusic();},10000);}
 function stopMeditation(keepMusic=false){recordingGeneration++;recordedPlayer.onended=null;recordedPlayer.onerror=null;recordedPlayer.pause();try{recordedPlayer.currentTime=0;}catch{}recordingKind='';recordingFailed=false;recordingEndedWhilePaused=false;if(!keepMusic)stopMusic();}
 function recordingError(){recordingFailed=true;pause('Не удалось воспроизвести запись');$('error').textContent=current()?.kind==='grounding'?'Не удалось воспроизвести задание. Нажмите «Продолжить», чтобы повторить.':'Не удалось воспроизвести аудиозапись. Нажмите «Продолжить», чтобы повторить.';}
-function advanceAfterRecording(){if(!active())return;cursor++;enterStage(performance.now());}
+let screenTransition=null;
+function advanceSoftly(){
+ const part=current(),from=state;
+ const advance=()=>{
+  if(current()!==part||state!==from)return;
+  state='running';cursor++;enterStage(performance.now());
+ };
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){advance();return;}
+ const body=document.body;
+ const arrive=()=>{
+  if(current()!==part||state!==from)return;
+  body.classList.add('soft-arrival');
+  advance();
+  setTimeout(()=>body.classList.remove('soft-arrival'),900);
+ };
+ if(document.startViewTransition&&parent===window&&!document.fullscreenElement){
+  const transition=document.startViewTransition(advance);
+  screenTransition=transition;
+  transition.finished.then(clear,clear);
+  function clear(){if(screenTransition===transition)screenTransition=null;}
+ }else{
+  const elements=[document.querySelector('main'),$('memoryBackdrop'),$('positiveBackdrop')];
+  const animations=elements.filter(el=>getComputedStyle(el).visibility==='visible').map(el=>
+   el.animate([{opacity:1},{opacity:0}],{duration:270,easing:'ease-in',fill:'forwards'})
+  );
+  const transition={skipTransition(){
+   if(screenTransition===transition)screenTransition=null;
+   for(const animation of animations)animation.cancel();
+  }};
+  screenTransition=transition;
+  Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{
+   if(screenTransition!==transition)return;
+   transition.skipTransition();
+   arrive();
+  });
+ }
+}
+function advanceAfterRecording(){
+ if(!active())return;
+ if(current().kind==='eyesCue'&&sequence[cursor+1]?.kind==='positiveIntro'){
+  advanceSoftly();
+  return;
+ }
+ cursor++;enterStage(performance.now());
+}
 function startRecorded(kind){
  stopMeditation(kind.startsWith('task')||kind==='meditation'||kind==='eyes');$('error').textContent='';recordingKind=kind;const token=recordingGeneration;
  recordedPlayer.src=recordings[kind];recordedPlayer.volume=Math.min(1,options.volume/50*2);
@@ -1475,8 +1553,9 @@ function goToPreviousScreen(){
   try{
    const key='ritm-route:'+route;
    const earlier=JSON.parse(sessionStorage.getItem(key)||'null');
+   const wasHandoff=previous.kind==='work'&&earlier?.state==='handoff'&&sequence[index+1]?.kind==='parking';
    const savedElapsed=previous.kind==='parkingMusic'&&earlier?.sequence?.[index]?.kind==='parkingMusic'?earlier.elapsed:0;
-   sessionStorage.setItem(key,JSON.stringify({flow:'work',sequence,cursor:index,state:previousState,elapsed:savedElapsed}));
+   sessionStorage.setItem(key,JSON.stringify({flow:'work',sequence,cursor:index,state:wasHandoff?'handoff':previousState,elapsed:savedElapsed}));
   }catch{}
   host.history.replaceState(null,'',host.location.pathname+host.location.search+'#'+route);
   restoreNavigation();
@@ -1488,6 +1567,7 @@ function goToPreviousScreen(){
  }else setFlow(flowStep==='positive'?'negative':'intro');
 }
 function restoreNavigation(){
+ screenTransition?.skipTransition();
  rememberMusicTime();
  const host=routeHost(),route=host.location.hash.slice(1)||'/0';let saved;
  try{saved=JSON.parse(sessionStorage.getItem('ritm-route:'+route)||'null');}catch{}
@@ -1496,7 +1576,8 @@ function restoreNavigation(){
  stopMeditation();cancelAnimationFrame(frame);state='idle';sequence=[];cursor=0;elapsed=0;
  if(saved&&flow==='work'&&Array.isArray(saved.sequence)&&Number.isInteger(saved.cursor)&&saved.cursor>=0&&saved.cursor<saved.sequence.length){
   sequence=saved.sequence;cursor=saved.cursor;
-  state=saved.state==='parking'?'parking':'paused';
+  state=saved.state==='handoff'&&current().kind==='work'&&sequence[cursor+1]?.kind==='parking'?'handoff':saved.state==='parking'?'parking':'paused';
+  if(state==='handoff')elapsed=current().duration;
   if(current().kind==='parkingMusic'&&Number.isFinite(saved.elapsed)){
    elapsed=Math.min(current().duration,Math.max(0,saved.elapsed));
   }
