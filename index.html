@@ -310,16 +310,19 @@ html[data-style="turquoise"] #flowNext{background:#087e94;color:white;border-col
   animation:loader-revolve 5s linear infinite;
 }
 .loader-face {
-  position:absolute;inset:0;border:1px solid #eaffff;border-radius:2px;
-  background:linear-gradient(145deg,#e7ffff,#64d9d9 42%,#129aa9);
-  box-shadow:inset 0 0 9px #edffff99,0 0 5px #8ce7e755;
-  backface-visibility:hidden;
+  position:absolute;inset:0;border:1px solid #eefeffdf;border-radius:2px;
+  background:linear-gradient(145deg,#effffff0 0%,#a1f2f25c 26%,#67cfd51b 50%,#1b819b77 100%);
+  box-shadow:inset 1px 1px 2px #fff, inset -1px -1px 3px #187d966b,0 0 5px #7edfe855;
+}
+.loader-face::after {
+  content:"";position:absolute;inset:2px;border-radius:1px;
+  background:linear-gradient(153deg,#fff9 0%,#fff3 26%,transparent 29%);
 }
 .loader-face-front { transform:translateZ(17px); }
 .loader-face-back { transform:rotateY(180deg) translateZ(17px); }
 .loader-face-right { transform:rotateY(90deg) translateZ(17px); }
 .loader-face-left { transform:rotateY(-90deg) translateZ(17px); }
-.loader-face-top { transform:rotateX(90deg) translateZ(17px);background:linear-gradient(145deg,#f7ffff,#8fe5e6); }
+.loader-face-top { transform:rotateX(90deg) translateZ(17px);background:linear-gradient(145deg,#fffdfaeb,#9ef6f76b 46%,#54c4d344); }
 .loader-face-bottom { transform:rotateX(-90deg) translateZ(17px); }
 @keyframes loader-revolve {
   from { transform:rotateX(-24deg) rotateY(34deg); }
@@ -612,7 +615,7 @@ html[data-style="turquoise"] .flow-negative #flowDescription { margin:8px auto 0
 #dot img { position:absolute;width:279%;height:143%;left:-29.9%;top:-18%;max-width:none;pointer-events:none; }
 #selectedFears,.replacement-arrow { display:none; }
 .flow-positive .selection-layout {
-  display:grid;grid-template-columns:minmax(0,1fr) clamp(36px,6vw,92px) minmax(0,1.35fr);
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(76px,8.5vw,116px) minmax(0,1.35fr);
   align-items:start;gap:12px;max-width:1180px;margin:12px auto 0;
 }
 .flow-positive #selectedFears { display:block;padding:14px 0;min-width:0; }
@@ -622,10 +625,11 @@ html[data-style="turquoise"] .flow-negative #flowDescription { margin:8px auto 0
   padding:10px 12px;border-left:3px solid #649ba8;border-radius:8px;
   background:#e9f4f6db;color:#254c5a;font-size:clamp(15px,1.5vw,19px);overflow-wrap:anywhere;
 }
-.flow-positive .replacement-arrow {
-  display:grid;place-items:center;align-self:start;margin-top:55px;color:#0b7288;
+.flow-positive #positiveList .replacement-arrow {
+  position:absolute;right:calc(100% + 12px);top:50%;translate:0 -50%;
+  display:grid;place-items:center;width:clamp(76px,8.5vw,116px);pointer-events:none;
 }
-.replacement-arrow svg { display:block;width:min(110px,100%);height:auto; }
+.replacement-arrow svg { display:block;width:100%;height:auto; }
 @media (prefers-reduced-motion:no-preference) {
  .flow-positive .glass-facet { animation:glass-travel 2.8s ease-in-out infinite; }
  .flow-positive .glass-facet:nth-child(2) { animation-delay:.16s; }
@@ -638,7 +642,7 @@ html[data-style="turquoise"] .flow-negative #flowDescription { margin:8px auto 0
  93% { transform:translateX(12px);opacity:0; }
  94% { transform:translateX(-4px);opacity:0; }
 }
-.flow-positive .selection-layout #library { margin:0;max-width:none;min-width:0; }
+.flow-positive .selection-layout #library { grid-column:3;margin:0;max-width:none;min-width:0; }
 #library .belief-row { position:relative;grid-template-columns:minmax(0,1fr) auto auto; }
 #library .edit-belief {
   display:grid;place-items:center;width:34px;height:34px;min-height:34px;
@@ -664,7 +668,12 @@ html[data-style="turquoise"] .flow-negative #flowDescription { margin:8px auto 0
 @media (pointer:coarse) { #library .edit-belief { min-width:40px;min-height:40px; } }
 @media (max-width:760px) {
   .flow-positive .selection-layout { grid-template-columns:minmax(0,1fr);gap:4px; }
-  .flow-positive .replacement-arrow { width:82px;height:66px;transform:rotate(90deg);margin:0;justify-self:center; }
+  .flow-positive .selection-layout #library { grid-column:1; }
+  .flow-positive .selection-layout > .replacement-arrow {
+    display:grid;place-items:center;width:82px;height:66px;transform:rotate(90deg);justify-self:center;
+  }
+  .flow-positive #positiveList { padding-inline-start:51px; }
+  .flow-positive #positiveList .replacement-arrow { right:calc(100% + 4px);width:47px; }
 }
 
 .flow-welcome #beginFlow,.flow-welcome #beginFlow:hover {
@@ -904,7 +913,28 @@ body.flow-guide main {
  <ul id="selectedFearList"></ul>
  <p id="selectedFearEmpty" class="empty" hidden>Негативные установки не выбраны</p>
 </section>
-<div class="replacement-arrow" aria-hidden="true"><svg viewBox="0 0 110 40" focusable="false"><g stroke="#4199a7" stroke-width="1.25" stroke-linejoin="round"><path class="glass-facet" fill="#d4f4f4" d="m13 13 11 7-11 7 3-7Z"/><path class="glass-facet" fill="#a5dfe6" d="m39 9 15 11-15 11 4-11Z"/><g class="glass-facet"><path fill="#6ec1cf" d="m70 5 23 15-23 15 6-15Z"/><path fill="#def9f8" d="m70 5 23 15H76Z"/></g></g></svg></div>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+ <defs>
+  <linearGradient id="glassArrowBody" x2="0.85" y2="1">
+   <stop stop-color="#f8ffff"/><stop offset=".45" stop-color="#aeeef3"/><stop offset="1" stop-color="#19839b"/>
+  </linearGradient>
+  <linearGradient id="glassArrowLight" x2="1" y2="1">
+   <stop stop-color="#fff"/><stop offset="1" stop-color="#b9f5ff" stop-opacity=".55"/>
+  </linearGradient>
+ </defs>
+</svg>
+<template id="replacementArrow">
+ <div class="replacement-arrow" aria-hidden="true">
+  <svg viewBox="0 0 116 40" focusable="false">
+   <g stroke="#3b96aa" stroke-width="1" stroke-linejoin="round">
+    <g class="glass-facet"><path fill="url(#glassArrowBody)" d="m8 12 14 8-14 8 4-8Z"/><path fill="url(#glassArrowLight)" d="m8 12 14 8H12Z"/></g>
+    <g class="glass-facet"><path fill="url(#glassArrowBody)" d="m34 8 20 12-20 12 6-12Z"/><path fill="url(#glassArrowLight)" d="m34 8 20 12H40Z"/></g>
+    <g class="glass-facet"><path fill="url(#glassArrowBody)" d="m66 3 28 17-28 17 8-17Z"/><path fill="url(#glassArrowLight)" d="m66 3 28 17H74Z"/></g>
+   </g>
+  </svg>
+ </div>
+</template>
+
 <details id="library" open>
 <summary>Установки для проработки <span id="selectionCount" class="hint"></span></summary>
 <div class="library-body">
@@ -1069,6 +1099,7 @@ $('beliefEditForm').addEventListener('submit',event=>{
  renderBeliefs();
  [...document.querySelectorAll('.belief-row')].find(row=>row.dataset.beliefId===item.id)?.querySelector('.edit-belief').focus({preventScroll:true});
 });
+$('replacementArrow').after($('replacementArrow').content.cloneNode(true));
 function renderBeliefs(){
  for(const group of ['negative','positive']){
   const list=$(group+'List');list.replaceChildren();const rows=beliefs.filter(item=>item.group===group);rows.sort((a,b)=>Number(b.selected)-Number(a.selected));$(group+'Count').textContent=String(rows.length);
@@ -1085,6 +1116,7 @@ function renderBeliefs(){
    const edit=document.createElement('button');edit.type='button';edit.className='edit-belief';
    edit.textContent='✎';edit.setAttribute('aria-label','Редактировать установку: '+item.text);edit.disabled=active();
    edit.addEventListener('click',()=>openBeliefEditor(item));
+   if(group==='positive')row.append($('replacementArrow').content.cloneNode(true));
    row.append(label,edit,remove);list.append(row);
   });$(group+'Empty').hidden=rows.length>0;
  }
