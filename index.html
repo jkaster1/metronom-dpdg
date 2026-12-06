@@ -686,6 +686,17 @@ html[data-style="turquoise"] .flow-negative #flowDescription { margin:8px auto 0
   .hero-start-face { min-height:44px;padding:8px 14px; }
 }
 @media (prefers-reduced-motion:reduce) { .hero-start-face { animation:none; } }
+.flow-welcome #beginFlow {
+  position:absolute;z-index:2;left:47.3%;top:51%;
+  translate:-50% -50%;width:max-content;max-width:calc(100% - 24px);margin:0;
+}
+@media (max-width:700px) and (orientation:portrait) {
+  .flow-welcome #beginFlow { left:47%;top:63.8%;width:min(235px,calc(100% - 24px));min-height:54px!important;font-size:17px!important; }
+  .hero-start-face { min-height:54px;padding-inline:12px; }
+}
+@media (max-width:1000px) and (max-height:520px) and (orientation:landscape) {
+  .flow-welcome #beginFlow { left:66%;top:calc(33% - 32px);width:max-content; }
+}
 
 body[data-grounding-art] main,body.session-complete main{min-height:var(--host-height,100dvh);}
 body[data-grounding-art] #stage,body.session-complete #stage{border:0;background:transparent;}
@@ -819,7 +830,7 @@ body.flow-guide main {
 <path d="M389 699 C474 680 537 734 642 713 S749 676 835 700 C958 722 1066 691 1176 611 S1414 505 1458 366 Q1510 222 1371 152"/>
 </g>
 <g id="flow-sparks" fill="#fffff4" aria-hidden="true"></g></g></g></svg></figure>
-<a class="landing-home" href="/" target="_parent" aria-label="Вернуться в Dash amo">← назад</a><div class="landing-copy" id="landingCopy"><h1>От страха к позитивным убеждениям</h1><p>Практика с движением глаз, чтобы работать со страхами и укреплять убеждения, которые дают опору.</p><button id="beginFlow" type="button"><span class="hero-start-face">Начать проработку</span></button></div>
+<a class="landing-home" href="/" target="_parent" aria-label="Вернуться в Dash amo">← назад</a><div class="landing-copy" id="landingCopy"><h1>От страха к позитивным убеждениям</h1><p>Практика с движением глаз, чтобы работать со страхами и укреплять убеждения, которые дают опору.</p></div><button id="beginFlow" type="button"><span class="hero-start-face">Начать проработку</span></button>
 <div class="landing-captions"><div><small>До</small><strong>«Я не справлюсь»</strong></div><div><small>После</small><strong>«Я могу попробовать»</strong></div></div>
 <button id="landingMotion" class="landing-motion" type="button" aria-label="Приостановить анимацию" title="Приостановить анимацию" aria-pressed="true">Ⅱ</button>
 </section>
